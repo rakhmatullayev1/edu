@@ -1,0 +1,2863 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+    <meta name="google-site-verification" content="sWrtWxOhI9xsC1Z9eQNSqbBL4NjLCHr8Fhp7pjRzHFA" />
+<meta name="description" content="EduCore CRM — o'quvchilar, guruhlar, davomat, to'lovlar, imtihonlar va dars jadvalini boshqarish tizimi.">
+    <meta name="robots" content="index, follow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduCore CRM — O'quv markaz boshqaruv tizimi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        sidebarBg: '#0f1328',
+                        mainBg: '#090c1b',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Kunduzgi rejim (Light mode) */
+        html:not(.dark) body {
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+        html:not(.dark) .glass-panel {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(79, 70, 229, 0.14);
+            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.06);
+        }
+        html:not(.dark) .sidebar-bg {
+            background-color: #ffffff;
+            border-right: 1px solid #e2e8f0;
+        }
+        html:not(.dark) .custom-input {
+            background-color: #f8fafc;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+        }
+        html:not(.dark) .report-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Tungi rejim (Dark mode — chuqur indigo/ko'k uslub) */
+        html.dark body {
+            background-color: #090c1b;
+            color: #f8fafc;
+        }
+        html.dark .glass-panel {
+            background: linear-gradient(145deg, rgba(19, 25, 54, 0.88) 0%, rgba(13, 17, 38, 0.94) 100%);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            box-shadow: 0 18px 36px rgba(2, 5, 20, 0.55);
+        }
+        html.dark .sidebar-bg {
+            background: linear-gradient(180deg, #0f1328 0%, #0b0e1f 100%);
+            border-right: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        html.dark .custom-input {
+            background-color: rgba(9, 12, 27, 0.85);
+            color: #f8fafc;
+            border: 1px solid rgba(148, 163, 184, 0.18);
+        }
+        html.dark .custom-input:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+        }
+        html.dark .report-card {
+            background: rgba(24, 31, 66, 0.55);
+            border: 1px solid rgba(99, 102, 241, 0.25);
+        }
+
+        .active-tab {
+            background: linear-gradient(135deg, #3b82f6 0%, #6366f1 55%, #7c3aed 100%);
+            color: #ffffff !important;
+            box-shadow: 0 10px 22px -6px rgba(79, 70, 229, 0.55);
+        }
+
+        .hero-banner-gradient {
+            background: linear-gradient(115deg, #1d4ed8 0%, #3730a3 48%, #5b21b6 100%);
+        }
+
+        .cert-bg {
+            background: radial-gradient(circle at center, #1e1b4b 0%, #0f1029 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .cert-title-gold {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(to bottom, #fde68a, #f59e0b, #b45309);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+        }
+        .cert-title-silver {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(to bottom, #f8fafc, #cbd5e1, #64748b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 15px rgba(203, 213, 225, 0.3);
+        }
+        .cert-title-bronze {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(to bottom, #fed7aa, #ea580c, #9a3412);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 15px rgba(234, 88, 12, 0.3);
+        }
+        .cert-student-name {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 999px; }
+
+        /* Mobil va planshet moslashuvi */
+        #mobile-sidebar-backdrop {
+            display: none;
+        }
+        #mobile-sidebar-backdrop.open {
+            display: block;
+        }
+
+        @media (max-width: 1023px) {
+            aside#main-sidebar {
+                position: fixed !important;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: 18rem !important;
+                max-width: 82vw;
+                height: 100dvh !important;
+                z-index: 50;
+                transform: translateX(-100%);
+                transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+            aside#main-sidebar.mobile-open {
+                transform: translateX(0);
+            }
+            main {
+                padding: 1rem !important;
+                width: 100%;
+                min-width: 0;
+            }
+            header {
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+            }
+        }
+    </style>
+    <script>
+        function toggleMobileSidebar() {
+            const sidebar = document.getElementById('main-sidebar');
+            const backdrop = document.getElementById('mobile-sidebar-backdrop');
+            if (!sidebar || !backdrop) return;
+            sidebar.classList.toggle('mobile-open');
+            backdrop.classList.toggle('open');
+        }
+
+        function closeMobileSidebar() {
+            const sidebar = document.getElementById('main-sidebar');
+            const backdrop = document.getElementById('mobile-sidebar-backdrop');
+            if (!sidebar || !backdrop) return;
+            sidebar.classList.remove('mobile-open');
+            backdrop.classList.remove('open');
+        }
+    </script>
+</head>
+<body class="antialiased min-h-screen flex selection:bg-indigo-500 selection:text-white transition-colors duration-300">
+
+    <!-- LOGIN SCREEN CONTAINER -->
+    <div id="login-view" class="fixed inset-0 flex flex-col items-center justify-center p-4 z-50 transition-colors duration-300">
+        <div class="absolute top-4 right-4 sm:top-6 sm:right-6">
+            <div class="relative">
+                <button onclick="toggleLoginDropdown()" class="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl glass-panel text-sm font-semibold transition">
+                    <div class="w-7 h-7 rounded-xl active-tab flex items-center justify-center text-xs text-white font-bold">A</div>
+                    <span>Admin</span>
+                    <span class="text-xs opacity-60">▼</span>
+                </button>
+                <div id="login-dropdown" class="hidden absolute right-0 mt-2 w-52 glass-panel rounded-2xl p-2 shadow-2xl z-50 text-sm">
+                    <div class="px-3 py-2 border-b border-slate-500/20 mb-1 font-bold text-xs opacity-75">Admin</div>
+                    <button onclick="openPasswordModal()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-indigo-500/10 flex items-center gap-2 transition">🔑 Parolni o'zgartirish</button>
+                    <button onclick="toggleTheme()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-indigo-500/10 flex items-center gap-2 transition">🌓 Rejimni almashtirish</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-6 sm:p-8 w-full max-w-md flex flex-col items-center relative">
+            <div class="w-14 h-14 rounded-2xl active-tab flex items-center justify-center text-2xl mb-4 shadow-lg">📚</div>
+            <h1 class="text-2xl font-extrabold mb-1 tracking-tight">EduCore</h1>
+            <p class="text-xs opacity-65 mb-6">Kimyo va Biologiya kursi</p>
+
+            <div class="w-full space-y-4 text-sm">
+                <div>
+                    <label class="block text-xs opacity-75 mb-1.5 font-medium">Login</label>
+                    <input type="text" id="login-username" value="admin" class="custom-input w-full px-4 py-3 rounded-xl focus:outline-none font-medium transition">
+                </div>
+                <div>
+                    <label class="block text-xs opacity-75 mb-1.5 font-medium">Parol</label>
+                    <input type="password" id="login-password" placeholder="Parolni kiriting" onkeypress="if(event.key==='Enter') handleLogin()" class="custom-input w-full px-4 py-3 rounded-xl focus:outline-none font-medium transition">
+                </div>
+                <button onclick="handleLogin()" class="w-full py-3.5 rounded-xl active-tab text-white font-bold shadow-lg transition transform active:scale-95 mt-2">
+                    Kirish →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MOBILE BACKDROP -->
+    <div id="mobile-sidebar-backdrop" onclick="closeMobileSidebar()" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 lg:hidden"></div>
+
+    <!-- MAIN APP WRAPPER -->
+    <div id="app-wrapper" class="flex w-full min-h-screen min-w-0 hidden">
+
+        <!-- SIDEBAR -->
+        <aside id="main-sidebar" class="w-72 shrink-0 sidebar-bg flex flex-col h-screen lg:sticky top-0 overflow-y-auto p-4 z-30 transition-colors duration-300">
+            <div class="flex items-center justify-between px-2 py-3 mb-4 border-b border-slate-500/15">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 shrink-0 rounded-2xl active-tab flex items-center justify-center font-extrabold text-lg text-white">E</div>
+                    <div class="min-w-0">
+                        <h1 class="font-extrabold text-sm tracking-tight truncate">EduCore</h1>
+                        <p class="text-[11px] opacity-70 truncate">Kimyo va Biologiya kursi</p>
+                    </div>
+                </div>
+                <button onclick="closeMobileSidebar()" class="lg:hidden w-8 h-8 rounded-xl flex items-center justify-center text-slate-400 hover:bg-white/10" aria-label="Menyuni yopish">✕</button>
+            </div>
+<nav onclick="if(window.innerWidth < 1024 && event.target.closest('button')) closeMobileSidebar()" class="space-y-2 flex-1 text-sm font-semibold">
+    <button onclick="switchTab('bosh-sahifa')" id="nav-bosh-sahifa" class="w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl transition active-tab">
+        <div class="w-9 h-9 shrink-0 rounded-xl bg-blue-500/20 flex items-center justify-center border border-blue-400/30 text-blue-300">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10.5L12 3l9 7.5"></path>
+                <path d="M5 9.5V20h14V9.5"></path>
+                <path d="M10 20v-6h4v6"></path>
+            </svg>
+        </div>
+        <span class="truncate">Bosh sahifa</span>
+    </button>
+
+    <button onclick="switchTab('oquvchilar')" id="nav-oquvchilar" class="w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl transition opacity-85 hover:opacity-100 hover:bg-indigo-500/10">
+        <div class="w-9 h-9 shrink-0 rounded-xl bg-emerald-500/15 flex items-center justify-center border border-emerald-500/25 text-emerald-400">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10L12 5 2 10l10 5 10-5z"></path>
+                <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"></path>
+            </svg>
+        </div>
+        <span class="truncate">O'quvchilar</span>
+    </button>
+
+    <button onclick="switchTab('guruhlar')" id="nav-guruhlar" class="w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl transition opacity-85 hover:opacity-100 hover:bg-indigo-500/10">
+        <div class="w-9 h-9 shrink-0 rounded-xl bg-amber-500/15 flex items-center justify-center border border-amber-500/25 text-amber-400">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+        </div>
+        <span class="truncate">Guruhlar</span>
+    </button>
+
+    <button onclick="switchTab('davomat')" id="nav-davomat" class="w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl transition opacity-85 hover:opacity-100 hover:bg-indigo-500/10">
+        <div class="w-9 h-9 shrink-0 rounded-xl bg-violet-500/15 flex items-center justify-center border border-violet-500/25 text-violet-400">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                <path d="M16 2v4"></path>
+                <path d="M8 2v4"></path>
+                <path d="M3 10h18"></path>
+                <path d="M9 16l2 2 4-4"></path>
+            </svg>
+        </div>
+        <span class="truncate">Davomat</span>
+    </button>
+
+    <button onclick="switchTab('uy-vazifa')" id="nav-uy-vazifa" class="w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl transition opacity-85 hover:opacity-100 hover:bg-indigo-500/10">
+        <div class="w-9 h-9 shrink-0 rounded-xl bg-rose-500/15 flex items-center justify-center border border-rose-500/25 text-rose-400">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="8" y="2" width="8" height="4" rx="1"></rect>
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                <path d="M9 12h6"></path>
+                <path d="M9 16h6"></path>
+            </svg>
+        </div>
+        <span class="truncate">Uy vazifa</span>
+    </button>
+
+    <button onclick="switchTab('dars-jadvali')" id="nav-dars-jadvali" class="w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl transition opacity-85 hover:opacity-100 hover:bg-indigo-500/10">
+        <div class="w-9 h-9 shrink-0 rounded-xl bg-cyan-500/15 flex items-center justify-center border border-cyan-500/25 text-cyan-400">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                <path d="M16 2v4"></path>
+                <path d="M8 2v4"></path>
+                <path d="M3 10h18"></path>
+            </svg>
+        </div>
+        <span class="truncate">Dars jadvali</span>
+    </button>
+
+    <button onclick="switchTab('ish-reja')" id="nav-ish-reja" class="w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl transition opacity-85 hover:opacity-100 hover:bg-indigo-500/10">
+        <div class="w-9 h-9 shrink-0 rounded-xl bg-orange-500/15 flex items-center justify-center border border-orange-500/25 text-orange-400">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+        </div>
+        <span class="truncate">Ish reja</span>
+    </button>
+
+    <button onclick="switchTab('tolovlar')" id="nav-tolovlar" class="w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl transition opacity-85 hover:opacity-100 hover:bg-indigo-500/10">
+        <div class="w-9 h-9 shrink-0 rounded-xl bg-indigo-500/15 flex items-center justify-center border border-indigo-500/25 text-indigo-400">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <path d="M2 10h20"></path>
+            </svg>
+        </div>
+        <span class="truncate">To'lovlar</span>
+    </button>
+
+    <button onclick="switchTab('imtihonlar')" id="nav-imtihonlar" class="w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl transition opacity-85 hover:opacity-100 hover:bg-indigo-500/10">
+        <div class="w-9 h-9 shrink-0 rounded-xl bg-sky-500/15 flex items-center justify-center border border-sky-500/25 text-sky-400">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <path d="M14 2v6h6"></path>
+                <path d="M8 13h8"></path>
+                <path d="M8 17h5"></path>
+            </svg>
+        </div>
+        <span class="truncate">Imtihonlar</span>
+    </button>
+
+    <div class="pt-3 mt-2 border-t border-slate-500/15 space-y-2">
+        <button onclick="saveToCloudMenu()" id="sidebar-save-btn" class="w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl transition bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/25">
+            <div class="w-9 h-9 shrink-0 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-300">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                    <path d="M17 21v-8H7v8"></path>
+                    <path d="M7 3v5h8"></path>
+                </svg>
+            </div>
+            <span class="truncate">Saqlash</span>
+        </button>
+        <button onclick="handleLogout()" class="w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl transition opacity-85 hover:opacity-100 hover:bg-rose-500/15 text-rose-400">
+            <div class="w-9 h-9 shrink-0 rounded-xl bg-rose-500/15 flex items-center justify-center border border-rose-500/25 text-rose-400">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <path d="M16 17l5-5-5-5"></path>
+                    <path d="M21 12H9"></path>
+                </svg>
+            </div>
+            <span class="truncate">Chiqish</span>
+        </button>
+    </div>
+</nav>
+
+            <div class="pt-3 mt-3 border-t border-slate-500/15">
+                <div class="p-2.5 rounded-2xl bg-indigo-500/5 border border-slate-500/15 flex items-center gap-2.5">
+                    <div class="w-9 h-9 shrink-0 rounded-xl active-tab flex items-center justify-center font-bold text-white text-xs">H</div>
+                    <div class="min-w-0">
+                        <h4 class="text-xs font-bold truncate">Hamroqulov Hamid</h4>
+                        <p class="text-[10px] text-amber-400">👑 Admin</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="flex-1 flex flex-col min-w-0">
+            <header class="h-16 px-8 flex items-center justify-between border-b border-slate-500/20 sticky top-0 backdrop-blur-md z-20">
+                <h2 id="header-title" class="text-xl font-bold">Bosh sahifa</h2>
+                
+                <div class="flex items-center gap-4">
+                    <button class="w-10 h-10 rounded-xl glass-panel flex items-center justify-center relative">
+                        🔔
+                        <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-rose-500"></span>
+                    </button>
+
+                    <div class="relative">
+                        <button onclick="toggleDashboardDropdown()" class="flex items-center gap-3 px-3.5 py-1.5 rounded-xl glass-panel text-sm font-semibold">
+                            <div class="w-7 h-7 rounded-lg active-tab flex items-center justify-center text-xs text-white">H</div>
+                            <span>Hamroqulov Hamid</span>
+                            <span class="text-xs opacity-60">▼</span>
+                        </button>
+                        <div id="dashboard-dropdown" class="hidden absolute right-0 mt-2 w-52 glass-panel rounded-2xl p-2 shadow-2xl z-50 text-sm">
+                            <div class="p-2.5 border-b border-slate-500/20 mb-1">
+                                <p class="font-bold text-xs">Hamroqulov Hamid</p>
+                                <p class="text-[11px] text-amber-500 mt-0.5">👑 Admin</p>
+                            </div>
+                            <button onclick="openPasswordModal()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-indigo-500/10 flex items-center gap-2 transition">🔑 Parolni o'zgartirish</button>
+                            <button onclick="toggleTheme()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-indigo-500/10 flex items-center gap-2 transition">🌓 Rejimni almashtirish</button>
+                            <button onclick="handleLogout()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-rose-500/10 text-rose-500 flex items-center gap-2 transition">🚪 Chiqish</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="p-8 flex-1 overflow-y-auto">
+                
+                <!-- 1. BOSH SAHIFA -->
+                <div id="tab-bosh-sahifa" class="tab-content space-y-6">
+                    <div class="relative rounded-3xl active-tab p-8 text-white overflow-hidden shadow-2xl flex items-center justify-between">
+                        <div class="space-y-3 z-10 max-w-2xl">
+                            <div class="flex items-center gap-2 text-xs font-semibold bg-black/20 px-3.5 py-1.5 rounded-full w-fit">
+                                <span>EduCore – Kimyo va Biologiya kursi</span>
+                                <span>•</span>
+                                <span id="current-date-badge">Yuklanmoqda...</span>
+                            </div>
+                            <h2 class="text-3xl font-extrabold">Assalomu alaykum, Hamroqulov Hamid 👋</h2>
+                            <p class="text-indigo-100 text-sm">Xayrli kun! Kichik qadamlar ham katta natijaga olib keladi.</p>
+                            <div class="pt-2">
+                                <button onclick="switchTab('dars-jadvali')" class="px-5 py-2.5 rounded-xl bg-white text-indigo-900 font-bold text-sm shadow-lg hover:bg-indigo-50 transition">Dars jadvalini ko'rish →</button>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex flex-col items-center justify-center z-10 text-right">
+                            <div class="text-5xl mb-2">🎓</div>
+                            <div class="text-sm font-extrabold tracking-wide italic">Bilim – baxt kaliti!</div>
+                        </div>
+                    </div>
+
+                    <div id="debtor-alert-banner" class="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 flex items-center justify-between text-amber-500 text-sm" style="display: none;">
+                        <div class="flex items-center gap-3">
+                            <span class="text-lg">⚠️</span>
+                            <span id="debtor-alert-text" class="font-medium"></span>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel rounded-3xl p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 id="debtors-title" class="text-lg font-bold">Qarzdorlar (0 ta)</h3>
+                            <button onclick="switchTab('tolovlar')" class="text-indigo-400 text-sm font-semibold hover:underline">Barchasini ko'rish →</button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm">
+                                <thead>
+                                    <tr class="border-b border-slate-500/20 opacity-70 text-xs uppercase tracking-wider">
+                                        <th class="pb-3">ISM FAMILIYA</th>
+                                        <th class="pb-3">GURUH</th>
+                                        <th class="pb-3">TO'LASHI KERAK</th>
+                                        <th class="pb-3">QARZ SUMMASI</th>
+                                        <th class="pb-3">HOLAT</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="home-debtors-tbody" class="divide-y divide-slate-500/10">
+                                    <tr><td colspan="5" class="py-6 text-center opacity-60 text-sm">Hozircha qarzdor o'quvchilar yo'q.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. O'QUVCHILAR -->
+                <div id="tab-oquvchilar" class="tab-content space-y-6 hidden">
+                    <div class="glass-panel rounded-3xl p-6">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-400 text-lg">🎓</div>
+                            <div>
+                                <h3 class="text-lg font-bold">O'quvchilar</h3>
+                                <p class="text-xs opacity-70">Barcha o'quvchilar ro'yxati va ularning guruhlari</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-6">
+                            <div class="flex items-center gap-3 w-full md:w-auto">
+                                <input type="text" id="student-search" oninput="filterStudents()" placeholder="Ism bo'yicha qidirish..." class="custom-input px-4 py-2.5 rounded-xl text-sm w-full md:w-80 focus:outline-none">
+                                <select id="student-group-filter" onchange="filterStudents()" class="custom-input px-4 py-2.5 rounded-xl text-sm focus:outline-none">
+                                    <option value="">Barcha guruhlar</option>
+                                </select>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span id="student-count-badge" class="text-xs opacity-70">0 ta</span>
+                                <button onclick="openStudentModal()" class="px-5 py-2.5 rounded-xl active-tab text-white text-sm font-bold shadow-lg">+ O'quvchi qo'shish</button>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm">
+                                <thead>
+                                    <tr class="border-b border-slate-500/20 opacity-70 text-xs uppercase">
+                                        <th class="pb-3">#</th>
+                                        <th class="pb-3">ISM FAMILIYA</th>
+                                        <th class="pb-3">GURUH</th>
+                                        <th class="pb-3">OYLIK TO'LOV</th>
+                                        <th class="pb-3">TO'LAGANI</th>
+                                        <th class="pb-3">HOLAT</th>
+                                        <th class="pb-3 text-right">AMALLAR</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="students-tbody" class="divide-y divide-slate-500/10">
+                                    <tr><td colspan="7" class="py-6 text-center opacity-60 text-sm">Hozircha o'quvchilar qo'shilmagan.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. GURUHLAR -->
+                <div id="tab-guruhlar" class="tab-content space-y-6 hidden">
+                    <div class="glass-panel rounded-3xl p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <h3 class="text-xl font-bold">Guruhlar</h3>
+                                <p class="text-xs opacity-70">Markazdagi barcha guruhlar ro'yxati</p>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span id="group-count-badge" class="text-xs opacity-70">0 ta</span>
+                                <button onclick="openGroupModal()" class="px-5 py-2.5 rounded-xl active-tab text-white text-sm font-bold shadow-lg">+ Guruh qo'shish</button>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm">
+                                <thead>
+                                    <tr class="border-b border-slate-500/20 opacity-70 text-xs uppercase">
+                                        <th class="pb-3">#</th>
+                                        <th class="pb-3">GURUH</th>
+                                        <th class="pb-3">FAN</th>
+                                        <th class="pb-3">USTOZ</th>
+                                        <th class="pb-3">O'QUVCHILAR</th>
+                                        <th class="pb-3">OYLIK TO'LOV</th>
+                                        <th class="pb-3 text-right">AMALLAR</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="groups-tbody" class="divide-y divide-slate-500/10">
+                                    <tr><td colspan="7" class="py-6 text-center opacity-60 text-sm">Hozircha guruhlar qo'shilmagan.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. DAVOMAT -->
+                <div id="tab-davomat" class="tab-content space-y-6 hidden">
+                    <div class="glass-panel rounded-3xl p-6">
+                        <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-6">
+                            <div>
+                                <h3 class="text-xl font-bold">Davomat</h3>
+                                <p class="text-xs opacity-70">Kunlik davomat belgilash</p>
+                            </div>
+                            <div class="flex items-center gap-3 flex-wrap">
+                                <input type="date" id="attendance-date" onchange="renderAttendance()" class="custom-input px-4 py-2 rounded-xl text-sm">
+                                <select id="attendance-group-filter" onchange="renderAttendance()" class="custom-input px-4 py-2 rounded-xl text-sm">
+                                    <option value="">Barcha guruhlar</option>
+                                </select>
+                                <button onclick="setAllAttendance()" class="px-3 py-2 rounded-xl bg-emerald-500/20 text-emerald-500 border border-emerald-500/30 text-xs font-bold">✓ Hamma keldi</button>
+                                <button onclick="alert('Davomat saqlandi!')" class="px-4 py-2 rounded-xl active-tab text-white text-xs font-bold shadow-lg">Saqlash</button>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm">
+                                <thead>
+                                    <tr class="border-b border-slate-500/20 opacity-70 text-xs uppercase">
+                                        <th class="pb-3">№</th>
+                                        <th class="pb-3">O'QUVCHI</th>
+                                        <th class="pb-3">GURUH</th>
+                                        <th class="pb-3 text-center">KELDI</th>
+                                        <th class="pb-3 text-center">KELMADI</th>
+                                        <th class="pb-3 text-center">KECHIKDI</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="attendance-tbody" class="divide-y divide-slate-500/10">
+                                    <tr><td colspan="6" class="py-6 text-center opacity-60 text-sm">O'quvchilar topilmadi.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. UY VAZIFA (RASMDAGIDEK) -->
+                <div id="tab-uy-vazifa" class="tab-content space-y-6 hidden">
+                    <div class="glass-panel rounded-3xl p-6">
+                        <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-6">
+                            <div>
+                                <h3 class="text-xl font-bold flex items-center gap-2"><span>📋</span> Uy Vazifa</h3>
+                                <p class="text-xs opacity-70">Kunlik uy vazifasi belgilash va ballar</p>
+                            </div>
+                            <div class="flex items-center gap-2 flex-wrap text-xs">
+                                <input type="date" id="hw-date" class="custom-input px-3 py-2 rounded-xl text-xs">
+                                <select id="hw-group-filter" onchange="renderHomework()" class="custom-input px-3 py-2 rounded-xl text-xs">
+                                    <option value="">Barcha guruhlar</option>
+                                </select>
+                                <div class="px-3 py-2 rounded-xl custom-input flex items-center gap-2 font-medium">
+                                    <span> Ball tizimi:</span>
+                                    <span class="text-emerald-400">✅+5</span>
+                                    <span class="text-amber-400">🔸+1</span>
+                                    <span class="text-rose-400">❌-5</span>
+                                </div>
+                                <button onclick="setAllHw(true)" class="px-3 py-2 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-bold">✓ Hamma qildi</button>
+                                <button onclick="clearHomework()" class="px-3 py-2 rounded-xl bg-rose-500/20 text-rose-400 border border-rose-500/30 font-bold">🗑️ Tozalash</button>
+                                <button onclick="sendActiveSectionToTelegram('Telegramga yuborildi!')" class="px-3 py-2 rounded-xl bg-blue-500 text-white font-bold shadow-md">📤 Telegram</button>
+                                <button onclick="alert('Uy vazifa saqlandi!')" class="px-4 py-2 rounded-xl active-tab text-white font-bold shadow-lg">Saqlash</button>
+                            </div>
+                        </div>
+
+                        <!-- Statistika kartochkalari -->
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                            <div class="report-card rounded-2xl p-4 text-center">
+                                <h4 id="hw-stat-done" class="text-2xl font-bold text-emerald-400">0</h4>
+                                <p class="text-xs opacity-70 mt-1">✅ Qildi</p>
+                            </div>
+                            <div class="report-card rounded-2xl p-4 text-center">
+                                <h4 id="hw-stat-partial" class="text-2xl font-bold text-amber-400">0</h4>
+                                <p class="text-xs opacity-70 mt-1">🔸 Chala</p>
+                            </div>
+                            <div class="report-card rounded-2xl p-4 text-center">
+                                <h4 id="hw-stat-none" class="text-2xl font-bold text-rose-400">0</h4>
+                                <p class="text-xs opacity-70 mt-1">❌ Qilmadi</p>
+                            </div>
+                            <div class="report-card rounded-2xl p-4 text-center">
+                                <h4 id="hw-stat-unmarked" class="text-2xl font-bold opacity-60">0</h4>
+                                <p class="text-xs opacity-70 mt-1">⬜ Belgilanmagan</p>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm">
+                                <thead>
+                                    <tr class="border-b border-slate-500/20 opacity-70 text-xs uppercase">
+                                        <th class="pb-3">№</th>
+                                        <th class="pb-3">O'QUVCHI</th>
+                                        <th class="pb-3">GURUH</th>
+                                        <th class="pb-3 text-center">✅ QILDI</th>
+                                        <th class="pb-3 text-center">🔸 CHALA</th>
+                                        <th class="pb-3 text-center">❌ QILMADI</th>
+                                        <th class="pb-3 text-center">⭐ BALL (QO'LDA)</th>
+                                        <th class="pb-3">💬 IZOH</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="homework-tbody" class="divide-y divide-slate-500/10">
+                                    <tr><td colspan="8" class="py-6 text-center opacity-60 text-sm">O'quvchilar mavjud emas.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. DARS JADVALI (RASMDAGIDEK) -->
+                <div id="tab-dars-jadvali" class="tab-content space-y-6 hidden">
+                    <div class="glass-panel rounded-3xl p-6">
+                        <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-6">
+                            <div>
+                                <h3 class="text-xl font-bold flex items-center gap-2"><span>🗓️</span> Dars jadvali</h3>
+                                <p class="text-xs opacity-70">Guruh, fan yoki ustoz bo'yicha haftalik jadval</p>
+                            </div>
+                            <button onclick="openScheduleModal()" class="px-5 py-2.5 rounded-xl active-tab text-white text-sm font-bold shadow-lg">+ Dars qo'shish</button>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-6 flex-wrap">
+                            <div class="flex items-center gap-2">
+                                <button class="px-4 py-2 rounded-xl custom-input text-xs font-bold">Hafta</button>
+                                <button class="px-4 py-2 rounded-xl active-tab text-xs font-bold">Kun</button>
+                            </div>
+                            <div class="flex items-center gap-3 flex-wrap">
+                                <button class="px-4 py-2 rounded-xl active-tab text-xs font-bold">Bugun</button>
+                                <span id="schedule-date-label" class="text-xs font-semibold opacity-80">Juma – 27.11.2026</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                            <select id="sch-filter-group" onchange="renderSchedule()" class="custom-input px-4 py-2.5 rounded-xl text-sm">
+                                <option value="">Barcha guruhlar</option>
+                            </select>
+                            <select id="sch-filter-subject" onchange="renderSchedule()" class="custom-input px-4 py-2.5 rounded-xl text-sm">
+                                <option value="">Barcha fanlar</option>
+                                <option value="Kimyo">Kimyo</option>
+                                <option value="Biologiya">Biologiya</option>
+                            </select>
+                            <select id="sch-filter-day" onchange="renderSchedule()" class="custom-input px-4 py-2.5 rounded-xl text-sm">
+                                <option value="">Barcha kunlar</option>
+                                <option value="Dushanba">Dushanba</option>
+                                <option value="Seshanba">Seshanba</option>
+                                <option value="Chorshanba">Chorshanba</option>
+                                <option value="Payshanba">Payshanba</option>
+                                <option value="Juma">Juma</option>
+                                <option value="Shanba">Shanba</option>
+                            </select>
+                            <select id="sch-filter-teacher" onchange="renderSchedule()" class="custom-input px-4 py-2.5 rounded-xl text-sm">
+                                <option value="">Barcha ustozlar</option>
+                                <option value="Hamroqulov Hamid">Hamroqulov Hamid</option>
+                            </select>
+                        </div>
+
+                        <!-- Jadval ko'rinishi -->
+                        <div id="schedule-container" class="space-y-4">
+                            <!-- Dinamik dars kartochkalari -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. ISH REJA (RASMDAGIDEK) -->
+                <div id="tab-ish-reja" class="tab-content space-y-6 hidden">
+                    <div class="glass-panel rounded-3xl p-6">
+                        <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-6">
+                            <div>
+                                <h3 class="text-xl font-bold flex items-center gap-2"><span>📖</span> Ish reja</h3>
+                                <p class="text-xs opacity-70">Admin mavzuni reja qiladi — ustoz shu kun o'tganini belgilaydi</p>
+                            </div>
+                            <button onclick="openPlanModal()" class="px-5 py-2.5 rounded-xl active-tab text-white text-sm font-bold shadow-lg">+ Reja qo'shish</button>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-6">
+                            <input type="date" id="plan-filter-date" onchange="renderPlans()" class="custom-input px-4 py-2 rounded-xl text-sm w-full md:w-60">
+                            <select id="plan-filter-group" onchange="renderPlans()" class="custom-input px-4 py-2 rounded-xl text-sm w-full md:w-60">
+                                <option value="">Barcha guruhlar</option>
+                            </select>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm">
+                                <thead>
+                                    <tr class="border-b border-slate-500/20 opacity-70 text-xs uppercase">
+                                        <th class="pb-3">SANA</th>
+                                        <th class="pb-3">GURUH</th>
+                                        <th class="pb-3">FAN</th>
+                                        <th class="pb-3">MAVZU</th>
+                                        <th class="pb-3">HOLAT</th>
+                                        <th class="pb-3 text-right">AMALLAR</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="plans-tbody" class="divide-y divide-slate-500/10">
+                                    <tr><td colspan="6" class="py-12 text-center opacity-60 text-sm">Bu kunga reja kiritilmagan.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8. TO'LOVLAR -->
+                <div id="tab-tolovlar" class="tab-content space-y-6 hidden">
+                    <div class="glass-panel rounded-3xl p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <h3 class="text-xl font-bold">💳 To'lovlar nazorati</h3>
+                                <p class="text-xs opacity-70">Barcha o'quvchilarning to'lovlari va qarzdorlik holati</p>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm">
+                                <thead>
+                                    <tr class="border-b border-slate-500/20 opacity-70 text-xs uppercase">
+                                        <th class="pb-3">#</th>
+                                        <th class="pb-3">ISM FAMILIYA</th>
+                                        <th class="pb-3">GURUH</th>
+                                        <th class="pb-3">OYLIK TO'LOV</th>
+                                        <th class="pb-3">TO'LAGANI</th>
+                                        <th class="pb-3">QARZ / QOLDIQ</th>
+                                        <th class="pb-3">HOLAT</th>
+                                        <th class="pb-3 text-right">AMAL</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="payments-tbody" class="divide-y divide-slate-500/10">
+                                    <tr><td colspan="8" class="py-6 text-center opacity-60 text-sm">Hozircha o'quvchilar yo'q.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 9. IMTIHONLAR -->
+                <div id="tab-imtihonlar" class="tab-content space-y-6 hidden">
+                    <div class="glass-panel rounded-3xl p-6">
+                        <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-6">
+                            <div>
+                                <h3 class="text-xl font-bold flex items-center gap-2"><span>📄</span> Imtihon Natijalari</h3>
+                                <p class="text-xs opacity-70">O'quvchilarning imtihon natijalari va ballari</p>
+                            </div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <button onclick="openReportModal()" class="px-3 py-2 rounded-xl bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 text-xs font-semibold">📊 Natijalar hisoboti</button>
+                                <button onclick="openCertModal()" class="px-3 py-2 rounded-xl bg-amber-500/20 text-amber-500 border border-amber-500/30 text-xs font-semibold">🏆 Sertifikat</button>
+                                <button onclick="sendActiveSectionToTelegram('Telegramga yuborildi')" class="px-3 py-2 rounded-xl bg-blue-500/20 text-blue-400 border border-blue-500/30 text-xs font-semibold">📤 Telegram yuborish</button>
+                                <button onclick="openExamModal()" class="px-4 py-2 rounded-xl active-tab text-white text-xs font-bold shadow-lg">+ Natija qo'shish</button>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row items-center gap-4 mb-6">
+                            <input type="text" id="exam-search" oninput="renderExams()" placeholder="Qidirish..." class="custom-input px-4 py-2 rounded-xl text-sm w-full md:w-60 focus:outline-none">
+                            <select id="exam-group-filter" onchange="renderExams()" class="custom-input px-4 py-2 rounded-xl text-sm">
+                                <option value="">Barcha guruhlar</option>
+                            </select>
+                            <select id="exam-subject-filter" onchange="renderExams()" class="custom-input px-4 py-2 rounded-xl text-sm">
+                                <option value="">Barcha fanlar</option>
+                                <option value="Kimyo">Kimyo</option>
+                                <option value="Biologiya">Biologiya</option>
+                            </select>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm">
+                                <thead>
+                                    <tr class="border-b border-slate-500/20 opacity-70 text-xs uppercase">
+                                        <th class="pb-3">O'QUVCHI</th>
+                                        <th class="pb-3">IMTIHON</th>
+                                        <th class="pb-3">SANA</th>
+                                        <th class="pb-3">BALL</th>
+                                        <th class="pb-3">PROGRESS</th>
+                                        <th class="pb-3 text-right">AMALLAR</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="exams-tbody" class="divide-y divide-slate-500/10">
+                                    <tr><td colspan="6" class="py-6 text-center opacity-60 text-sm">Hozircha imtihon natijalari yo'q.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL: DARS QO'SHISH (RASMDAGIDEK) -->
+    <div id="schedule-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden items-center justify-center z-50 p-4 overflow-y-auto">
+        <div class="glass-panel rounded-3xl p-6 md:p-8 w-full max-w-lg shadow-2xl border border-indigo-500/35">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-500/20 mb-4">
+                <h3 class="text-lg font-bold flex items-center gap-2"><span>🗓️</span> Dars qo'shish</h3>
+                <button onclick="closeScheduleModal()" class="text-xl font-bold px-2 py-0.5 rounded-lg bg-indigo-500/10">✕</button>
+            </div>
+            <div class="space-y-4 text-sm">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs opacity-70 mb-1">Guruh *</label>
+                        <select id="modal-sch-group" class="custom-input w-full px-4 py-2.5 rounded-xl focus:outline-none text-xs">
+                            <option value="">— Guruh tanlang —</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs opacity-70 mb-1">Fan</label>
+                        <input type="text" id="modal-sch-subject" value="Kimyo" class="custom-input w-full px-4 py-2.5 rounded-xl focus:outline-none text-xs">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs opacity-70 mb-1">Ustoz</label>
+                        <select id="modal-sch-teacher" class="custom-input w-full px-4 py-2.5 rounded-xl focus:outline-none text-xs">
+                            <option value="Hamroqulov Hamid">Hamroqulov Hamid</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs opacity-70 mb-1">Kun *</label>
+                        <select id="modal-sch-day" class="custom-input w-full px-4 py-2.5 rounded-xl focus:outline-none text-xs">
+                            <option value="Dushanba">Dushanba</option>
+                            <option value="Seshanba">Seshanba</option>
+                            <option value="Chorshanba">Chorshanba</option>
+                            <option value="Payshanba">Payshanba</option>
+                            <option value="Juma">Juma</option>
+                            <option value="Shanba">Shanba</option>
+                        </select>
+                    </div>
+                </div>
+                <p class="text-[11px] opacity-60">Guruh hali ustozga biriktirilmagan bo'lsa — shu yerdan tanlasangiz avtomatik biriktiriladi.</p>
+                <div>
+                    <label class="block text-xs opacity-70 mb-1">Xona</label>
+                    <input type="text" id="modal-sch-room" value="203-xona" class="custom-input w-full px-4 py-2.5 rounded-xl focus:outline-none text-xs">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs opacity-70 mb-1">Boshlanish *</label>
+                        <input type="time" id="modal-sch-start" value="08:00" class="custom-input w-full px-4 py-2.5 rounded-xl focus:outline-none text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs opacity-70 mb-1">Tugash *</label>
+                        <input type="time" id="modal-sch-end" value="11:00" class="custom-input w-full px-4 py-2.5 rounded-xl focus:outline-none text-xs">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs opacity-70 mb-1">Izoh</label>
+                    <input type="text" id="modal-sch-note" placeholder="ixtiyoriy" class="custom-input w-full px-4 py-2.5 rounded-xl focus:outline-none text-xs">
+                </div>
+                <div class="flex justify-end gap-3 pt-4 border-t border-slate-500/20">
+                    <button onclick="closeScheduleModal()" class="px-5 py-2.5 rounded-xl bg-indigo-500/10 font-bold text-xs">Bekor</button>
+                    <button onclick="saveSchedule()" class="px-5 py-2.5 rounded-xl active-tab text-white font-bold text-xs shadow-lg flex items-center gap-1.5">💾 Saqlash</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: REJA QO'SHISH (RASMDAGIDEK) -->
+    <div id="plan-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden items-center justify-center z-50 p-4 overflow-y-auto">
+        <div class="glass-panel rounded-3xl p-6 md:p-8 w-full max-w-lg shadow-2xl border border-indigo-500/35">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-500/20 mb-4">
+                <h3 class="text-lg font-bold flex items-center gap-2"><span>➕</span> Reja qo'shish</h3>
+                <button onclick="closePlanModal()" class="text-xl font-bold px-2 py-0.5 rounded-lg bg-indigo-500/10">✕</button>
+            </div>
+            <div class="space-y-4 text-sm">
+                <div>
+                    <label class="block text-xs opacity-70 mb-1">Guruh *</label>
+                    <select id="modal-plan-group" class="custom-input w-full px-4 py-2.5 rounded-xl focus:outline-none text-xs">
+                        <option value="">— Guruh tanlang —</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs opacity-70 mb-1">Fan</label>
+                    <input type="text" id="modal-plan-subject" value="Kimyo" class="custom-input w-full px-4 py-2.5 rounded-xl focus:outline-none text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs opacity-70 mb-1">Sana *</label>
+                    <input type="date" id="modal-plan-date" class="custom-input w-full px-4 py-2.5 rounded-xl focus:outline-none text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs opacity-70 mb-1">Mavzu *</label>
+                    <textarea id="modal-plan-topic" rows="3" placeholder="Masalan: Kvadrat tenglamalar" class="custom-input w-full px-4 py-2.5 rounded-xl focus:outline-none text-xs"></textarea>
+                </div>
+                <div class="flex justify-end gap-3 pt-4 border-t border-slate-500/20">
+                    <button onclick="closePlanModal()" class="px-5 py-2.5 rounded-xl bg-indigo-500/10 font-bold text-xs">Bekor</button>
+                    <button onclick="savePlan()" class="px-5 py-2.5 rounded-xl active-tab text-white font-bold text-xs shadow-lg flex items-center gap-1.5">💾 Saqlash</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: O'QUVCHI QO'SHISH -->
+    <div id="student-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden items-center justify-center z-50 p-4 overflow-y-auto">
+        <div class="glass-panel rounded-3xl p-6 md:p-8 w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl border border-indigo-500/30">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-500/20 mb-6">
+                <h3 class="text-xl font-bold flex items-center gap-2">➕ O'quvchi qo'shish</h3>
+                <button onclick="closeStudentModal()" class="text-xl font-bold px-3 py-1 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20">✕</button>
+            </div>
+
+            <div class="space-y-4 text-sm">
+                <div class="p-3 rounded-xl bg-indigo-500/10 text-indigo-300 font-semibold text-xs mb-2">Ma'lumotlar</div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs opacity-70 mb-1">Ism *</label>
+                        <input type="text" id="modal-student-firstname" placeholder="Ali" class="custom-input w-full px-4 py-2.5 rounded-xl focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs opacity-70 mb-1">Familiya *</label>
+                        <input type="text" id="modal-student-lastname" placeholder="Karimov" class="custom-input w-full px-4 py-2.5 rounded-xl focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs opacity-70 mb-1">Yoshi</label>
+                        <input type="number" id="modal-student-age" placeholder="16" class="custom-input w-full px-4 py-2.5 rounded-xl focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs opacity-70 mb-1">Telefon</label>
+                        <input type="text" id="modal-student-phone" value="+998" class="custom-input w-full px-4 py-2.5 rounded-xl focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs opacity-70 mb-1">Ota-ona telefoni</label>
+                        <input type="text" id="modal-student-parentphone" value="+998" class="custom-input w-full px-4 py-2.5 rounded-xl focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs opacity-70 mb-1">Kelgan sanasi</label>
+                        <input type="date" id="modal-student-date" class="custom-input w-full px-4 py-2.5 rounded-xl focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs opacity-70 mb-1">Oylik to'lov - JAMI (so'm)</label>
+                        <input type="number" id="modal-student-fee" value="500000" class="custom-input w-full px-4 py-2.5 rounded-xl focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <label class="block text-xs font-bold opacity-80 mb-2">Guruhlar / fanlar</label>
+                    <div id="student-groups-container" class="space-y-3 mb-3">
+                        <div class="p-3 rounded-xl custom-input flex items-center justify-between gap-3 student-group-row">
+                            <select class="custom-input px-3 py-2 rounded-xl text-xs flex-1 row-group-select">
+                                <option value="">Guruhni tanlang...</option>
+                            </select>
+                            <input type="text" placeholder="Fan" value="Kimyo" class="custom-input px-3 py-2 rounded-xl text-xs w-36 row-subject">
+                            <input type="number" placeholder="Oylik" value="300000" class="custom-input px-3 py-2 rounded-xl text-xs w-28 row-fee">
+                            <button onclick="removeStudentGroupRow(this)" class="p-2 bg-rose-500/20 text-rose-400 rounded-xl">🗑️</button>
+                        </div>
+                    </div>
+                    <button onclick="addStudentGroupRow()" class="px-4 py-2 rounded-xl bg-indigo-600/20 text-indigo-300 border border-indigo-500/30 text-xs font-bold hover:bg-indigo-600/30">+ Guruh (fan) qo'shish</button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-500/20">
+                    <div>
+                        <label class="block text-xs opacity-70 mb-1">Umumiy holat</label>
+                        <select id="modal-student-status" class="custom-input w-full px-4 py-2.5 rounded-xl focus:outline-none text-xs">
+                            <option value="Faol">Faol</option>
+                            <option value="Nofaol">Nofaol</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center pt-5">
+                        <label class="flex items-center gap-2 cursor-pointer text-xs font-semibold">
+                            <input type="checkbox" id="modal-student-grand" class="w-4 h-4 accent-indigo-500 rounded">
+                            <span>Shu fanga Grand (bepul)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-4 border-t border-slate-500/20">
+                    <button onclick="closeStudentModal()" class="px-5 py-2.5 rounded-xl bg-indigo-500/10 font-bold">Bekor qilish</button>
+                    <button onclick="saveStudent()" class="px-5 py-2.5 rounded-xl active-tab text-white font-bold shadow-lg">Saqlash</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: SERTIFIKAT TAYYORLASH -->
+    <div id="cert-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md hidden items-center justify-center z-50 p-4 overflow-y-auto">
+        <div class="glass-panel rounded-3xl p-6 md:p-8 w-full max-w-4xl max-h-[95vh] overflow-y-auto shadow-2xl border border-indigo-500/30">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-500/20 mb-4">
+                <div>
+                    <h3 class="text-xl font-bold flex items-center gap-2">🏆 Sertifikat tayyorlash</h3>
+                    <p class="text-xs opacity-70 mt-1">Guruh va imtihonni tanlang — 1, 2, 3-o'rin o'quvchilari avtomatik qo'yiladi.</p>
+                </div>
+                <button onclick="closeCertModal()" class="text-xl font-bold px-3 py-1 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20">✕</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                <div>
+                    <label class="block text-xs opacity-70 mb-1.5 font-medium">Guruhni tanlang</label>
+                    <select id="cert-group-select" onchange="onCertGroupChange()" class="custom-input w-full px-4 py-2.5 rounded-xl text-sm font-medium focus:outline-none focus:border-indigo-500">
+                        <option value="">Guruhni tanlang...</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs opacity-70 mb-1.5 font-medium">Imtihonni tanlang</label>
+                    <select id="cert-exam-select" onchange="generateCertificates()" class="custom-input w-full px-4 py-2.5 rounded-xl text-sm font-medium focus:outline-none focus:border-indigo-500">
+                        <option value="all">Barcha imtihonlar (o'rtacha)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="cert-winners-bar" class="space-y-2.5 mb-8"></div>
+            <div id="certificates-list" class="space-y-10"></div>
+
+            <div class="flex justify-end gap-3 pt-6 mt-6 border-t border-slate-500/20">
+                <button onclick="closeCertModal()" class="px-5 py-2.5 rounded-xl bg-indigo-500/10 font-bold text-sm hover:bg-indigo-500/20">Yopish</button>
+                <button onclick="sendActiveSectionToTelegram('Barcha sertifikatlar Telegram guruhga yuborildi!')" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-sm shadow-lg flex items-center gap-2">✈️ Telegram guruhga yuborish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: PAROLNI O'ZGARTIRISH -->
+    <div id="password-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="glass-panel rounded-3xl p-8 w-full max-w-md relative shadow-2xl border border-indigo-500/30">
+            <div class="flex items-center justify-between mb-6 pb-3 border-b border-slate-500/20">
+                <h3 class="text-lg font-bold flex items-center gap-2">🔑 Parol o'zgartirish</h3>
+                <button onclick="closePasswordModal()" class="text-xl opacity-60 hover:opacity-100">✕</button>
+            </div>
+            <div class="space-y-4 text-sm">
+                <div>
+                    <label class="block text-xs opacity-70 mb-1 font-medium">Joriy parol</label>
+                    <input type="password" id="current-password" placeholder="Hozirgi parolingiz" class="custom-input w-full px-4 py-3 rounded-xl focus:outline-none focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-xs opacity-70 mb-1 font-medium">Yangi parol</label>
+                    <input type="password" id="new-password" placeholder="Kamida 6 ta belgi" class="custom-input w-full px-4 py-3 rounded-xl focus:outline-none focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-xs opacity-70 mb-1 font-medium">Yangi parolni tasdiqlang</label>
+                    <input type="password" id="confirm-password" placeholder="Parolni qayta kiriting" class="custom-input w-full px-4 py-3 rounded-xl focus:outline-none focus:border-indigo-500">
+                </div>
+                <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-500/20">
+                    <button onclick="closePasswordModal()" class="px-5 py-2.5 rounded-xl bg-indigo-500/10 font-bold hover:bg-indigo-500/20 transition">Bekor qilish</button>
+                    <button onclick="saveNewPassword()" class="px-5 py-2.5 rounded-xl active-tab text-white font-bold shadow-lg flex items-center gap-2">💾 Saqlash</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: NATIJALAR HISOBOTI -->
+    <div id="report-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden items-center justify-center z-50 p-4 overflow-y-auto">
+        <div class="glass-panel rounded-3xl p-8 w-full max-w-5xl max-h-[95vh] overflow-y-auto shadow-2xl">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-500/20 mb-6">
+                <h3 class="text-xl font-bold flex items-center gap-2">📊 Natijalar hisoboti</h3>
+                <button onclick="closeReportModal()" class="text-xl font-bold px-3 py-1 rounded-xl bg-indigo-500/10">✕</button>
+            </div>
+
+            <div class="rounded-2xl bg-gradient-to-r from-indigo-900 to-purple-900 p-6 text-white mb-6 shadow-lg flex items-center justify-between">
+                <div>
+                    <h2 class="text-2xl font-extrabold">🎓 EduCore – Kimyo va Biologiya kursi</h2>
+                    <p class="text-xs text-indigo-200 mt-1">"Bilim – kelajak kalitidir"</p>
+                </div>
+                <div class="text-right text-xs bg-black/30 px-4 py-2 rounded-xl">
+                    <p class="font-bold">EduCore</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <div class="report-card rounded-2xl p-4 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/20 flex items-center justify-center text-indigo-400 text-xl">📄</div>
+                    <div>
+                        <p class="text-xs opacity-70">Jami testlar:</p>
+                        <h4 id="report-total-exams" class="text-lg font-bold">0 ta</h4>
+                    </div>
+                </div>
+                <div class="report-card rounded-2xl p-4 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-500 text-xl">🏆</div>
+                    <div>
+                        <p class="text-xs opacity-70">O'rtacha natija:</p>
+                        <h4 id="report-avg-score" class="text-lg font-bold text-emerald-500">0%</h4>
+                    </div>
+                </div>
+                <div class="report-card rounded-2xl p-4 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center text-purple-400 text-xl">👥</div>
+                    <div>
+                        <p class="text-xs opacity-70">O'quvchilar soni:</p>
+                        <h4 id="report-total-students" class="text-lg font-bold">0 nafar</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto mb-6">
+                <table class="w-full text-left text-sm rounded-2xl overflow-hidden border border-slate-500/20">
+                    <thead>
+                        <tr class="bg-indigo-900/80 text-white text-xs uppercase">
+                            <th class="p-3">№</th>
+                            <th class="p-3">O'quvchi F.I.Sh.</th>
+                            <th class="p-3 text-center">O'rtacha (%)</th>
+                            <th class="p-3 text-center">O'rin</th>
+                        </tr>
+                    </thead>
+                    <tbody id="report-table-tbody" class="divide-y divide-slate-500/10">
+                        <tr><td colspan="4" class="py-6 text-center opacity-60 text-sm">Natijalar mavjud emas.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="flex justify-end gap-3 pt-4 border-t border-slate-500/20">
+                <button onclick="closeReportModal()" class="px-5 py-2.5 rounded-xl bg-indigo-500/10 font-bold text-sm">Yopish</button>
+                <button onclick="alert('Hisobot yuklab olindi!')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg">📥 Yuklab olish</button>
+                <button onclick="sendActiveSectionToTelegram('Telegramga yuborildi!')" class="px-5 py-2.5 rounded-xl active-tab text-white font-bold text-sm shadow-lg">📤 Telegramga yuborish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: GURUH QO'SHISH -->
+    <div id="group-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="glass-panel rounded-3xl p-6 w-full max-w-lg">
+            <div class="flex items-center justify-between mb-6 border-b border-slate-500/20 pb-4">
+                <h3 class="text-lg font-bold">Guruh qo'shish</h3>
+                <button onclick="closeGroupModal()" class="text-xl">✕</button>
+            </div>
+            <div class="space-y-4 text-sm">
+                <div>
+                    <label class="block text-xs opacity-70 mb-1">Guruh nomi *</label>
+                    <input type="text" id="modal-group-name" placeholder="Masalan: 1-guruh" class="custom-input w-full px-4 py-2.5 rounded-xl focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs opacity-70 mb-1">Fan</label>
+                    <input type="text" id="modal-group-subject" value="Kimyo" class="custom-input w-full px-4 py-2.5 rounded-xl focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs opacity-70 mb-1">Ustoz</label>
+                    <input type="text" id="modal-group-teacher" value="Hamroqulov Hamid" class="custom-input w-full px-4 py-2.5 rounded-xl focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs opacity-70 mb-1">Oylik to'lov (so'm)</label>
+                    <input type="number" id="modal-group-payment" value="300000" class="custom-input w-full px-4 py-2.5 rounded-xl focus:outline-none">
+                </div>
+                <div class="flex justify-end gap-3 pt-4 border-t border-slate-500/20">
+                    <button onclick="closeGroupModal()" class="px-5 py-2.5 rounded-xl bg-indigo-500/10 font-bold">Bekor qilish</button>
+                    <button onclick="saveGroup()" class="px-5 py-2.5 rounded-xl active-tab text-white font-bold shadow-lg">Saqlash</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: IMTIHON NATIJA QO'SHISH -->
+    <div id="exam-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="glass-panel rounded-3xl p-6 w-full max-w-lg">
+            <div class="flex items-center justify-between mb-6 border-b border-slate-500/20 pb-4">
+                <h3 class="text-lg font-bold">Imtihon natijasini qo'shish</h3>
+                <button onclick="closeExamModal()" class="text-xl">✕</button>
+            </div>
+            <div class="space-y-4 text-sm">
+                <div>
+                    <label class="block text-xs opacity-70 mb-1">O'quvchini tanlang *</label>
+                    <select id="modal-exam-student" class="custom-input w-full px-4 py-2.5 rounded-xl focus:outline-none">
+                        <option value="">O'quvchini tanlang...</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs opacity-70 mb-1">Fan / Imtihon nomi</label>
+                    <input type="text" id="modal-exam-subject" value="Kimyo" class="custom-input w-full px-4 py-2.5 rounded-xl focus:outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs opacity-70 mb-1">To'plagan ball</label>
+                        <input type="number" step="0.1" id="modal-exam-score" value="85" class="custom-input w-full px-4 py-2.5 rounded-xl focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs opacity-70 mb-1">Maksimal ball</label>
+                        <input type="number" id="modal-exam-max" value="100" class="custom-input w-full px-4 py-2.5 rounded-xl focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs opacity-70 mb-1">Sana</label>
+                    <input type="date" id="modal-exam-date" value="2026-11-27" class="custom-input w-full px-4 py-2.5 rounded-xl focus:outline-none">
+                </div>
+                <div class="flex justify-end gap-3 pt-4 border-t border-slate-500/20">
+                    <button onclick="closeExamModal()" class="px-5 py-2.5 rounded-xl bg-indigo-500/10 font-bold">Bekor qilish</button>
+                    <button onclick="saveExam()" class="px-5 py-2.5 rounded-xl active-tab text-white font-bold shadow-lg">Saqlash</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+       
+       async function syncPasswordToCloud() {
+    saveState();
+    try {
+        await fetch(JSONBIN_URL, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Master-Key': JSONBIN_API_KEY
+            },
+            body: JSON.stringify(buildStatePayload())
+        });
+    } catch (err) {
+        console.error("Parolni bulutga yuborishda xato:", err);
+    }
+}
+
+function buildStatePayload() {
+    return {
+        studentsData,
+        groupsData,
+        examsData,
+        scheduleData,
+        plansData,
+        attendanceData,
+        adminPassword: currentAdminPassword,
+        updatedAt: new Date().toISOString()
+    };
+}
+
+function saveNewPassword() {
+    const curPass = document.getElementById('current-password').value;
+    const newPass = document.getElementById('new-password').value;
+    const confPass = document.getElementById('confirm-password').value;
+
+    if (curPass !== currentAdminPassword) {
+        alert("Joriy parol noto'g'ri kiritildi!");
+        return;
+    }
+    if (!newPass || newPass.length < 6) {
+        alert("Yangi parol kamida 6 ta belgidan iborat bo'lishi kerak!");
+        return;
+    }
+    if (newPass !== confPass) {
+        alert("Yangi parollar bir xil emas!");
+        return;
+    }
+
+    currentAdminPassword = newPass;
+    localStorage.setItem('educore_admin_pass', newPass);
+    syncPasswordToCloud();
+    alert("Parol muvaffaqiyatli o'zgartirildi!");
+    closePasswordModal();
+}
+       
+       const STORAGE_KEY = 'educore_crm_state_v1';
+
+        let currentAdminPassword = localStorage.getItem('educore_admin_pass') || "admin";
+        let studentsData = [];
+        let groupsData = [];
+        let examsData = [];
+        let scheduleData = [];
+        let plansData = [];
+        let attendanceData = {};
+
+       const JSONBIN_BIN_ID = '6b10306d9ae09061bb921591';
+        const JSONBIN_API_KEY = '$2a$10$sV2PvsmMrvPvwNuELw0mH.fTFU6.mhXwAoleFLebZ2rDbQl1oIT8C';
+        const JSONBIN_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`;
+
+        function buildStatePayload() {
+            return {
+                studentsData,
+                groupsData,
+                examsData,
+                scheduleData,
+                plansData,
+                attendanceData,
+                updatedAt: new Date().toISOString()
+            };
+        }
+
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(buildStatePayload()));
+        }
+
+        function loadState() {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return;
+            try {
+                const parsed = JSON.parse(raw);
+                studentsData = Array.isArray(parsed.studentsData) ? parsed.studentsData : [];
+                groupsData = Array.isArray(parsed.groupsData) ? parsed.groupsData : [];
+                examsData = Array.isArray(parsed.examsData) ? parsed.examsData : [];
+                scheduleData = Array.isArray(parsed.scheduleData) ? parsed.scheduleData : [];
+                plansData = Array.isArray(parsed.plansData) ? parsed.plansData : [];
+                attendanceData = parsed.attendanceData && typeof parsed.attendanceData === 'object' ? parsed.attendanceData : {};
+            } catch (e) {
+                console.error("Xato:", e);
+            }
+        }
+
+        async function saveToCloudMenu() {
+            const btn = document.getElementById('sidebar-save-btn');
+            const label = btn ? btn.querySelector('span') : null;
+            const oldText = label ? label.innerText : 'Saqlash';
+
+            saveState();
+
+            if (btn) btn.disabled = true;
+            if (label) label.innerText = 'Saqlanmoqda...';
+
+            try {
+                const res = await fetch(JSONBIN_URL, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Master-Key': JSONBIN_API_KEY
+                    },
+                    body: JSON.stringify(buildStatePayload())
+                });
+
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+                alert("Barcha ma'lumotlar muvaffaqiyatli saqlandi!");
+            } catch (err) {
+                console.error("JSONBin xatosi:", err);
+                alert("Saqlashda xatolik yuz berdi: " + err.message);
+            } finally {
+                if (btn) btn.disabled = false;
+                if (label) label.innerText = oldText;
+            }
+        }
+
+        async function pullFromCloud() {
+            try {
+                const res = await fetch(`${JSONBIN_URL}/latest`, {
+                    method: 'GET',
+                    headers: { 'X-Master-Key': JSONBIN_API_KEY }
+                });
+                if (record.adminPassword) {
+    currentAdminPassword = record.adminPassword;
+    localStorage.setItem('educore_admin_pass', record.adminPassword);
+}
+                if (!res.ok) return;
+
+                const json = await res.json();
+                const record = json && json.record ? json.record : null;
+                if (!record || Object.keys(record).length === 0) return;
+
+                studentsData = Array.isArray(record.studentsData) ? record.studentsData : [];
+                groupsData = Array.isArray(record.groupsData) ? record.groupsData : [];
+                examsData = Array.isArray(record.examsData) ? record.examsData : [];
+                scheduleData = Array.isArray(record.scheduleData) ? record.scheduleData : [];
+                plansData = Array.isArray(record.plansData) ? record.plansData : [];
+                attendanceData = (record.attendanceData && typeof record.attendanceData === 'object') ? record.attendanceData : {};
+
+                saveState();
+                initApp();
+            } catch (err) {
+                console.error("Yuklash xatosi:", err);
+            }
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+            document.getElementById('login-dropdown').classList.add('hidden');
+            document.getElementById('dashboard-dropdown').classList.add('hidden');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.documentElement.classList.remove('dark');
+            } else {
+                document.documentElement.classList.add('dark');
+            }
+            const todayStr = new Date().toISOString().split('T')[0];
+            if (document.getElementById('modal-student-date')) document.getElementById('modal-student-date').value = todayStr;
+            if (document.getElementById('hw-date')) document.getElementById('hw-date').value = todayStr;
+            if (document.getElementById('attendance-date')) document.getElementById('attendance-date').value = todayStr;
+            if (document.getElementById('plan-filter-date')) document.getElementById('plan-filter-date').value = todayStr;
+            if (document.getElementById('modal-plan-date')) document.getElementById('modal-plan-date').value = todayStr;
+loadState();
+            initApp();
+        });
+
+        function updateLiveDate() {
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const today = new Date();
+            let formattedDate = today.toLocaleDateString('uz-UZ', options);
+            formattedDate = formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1);
+            
+            const dateBadge = document.getElementById('current-date-badge');
+            if (dateBadge) {
+                dateBadge.innerText = formattedDate;
+            }
+        }
+
+        function toggleLoginDropdown() { document.getElementById('login-dropdown').classList.toggle('hidden'); }
+        function toggleDashboardDropdown() { document.getElementById('dashboard-dropdown').classList.toggle('hidden'); }
+
+        function handleLogin() {
+            const loginUser = document.getElementById('login-username').value.trim();
+            const passInput = document.getElementById('login-password').value;
+            if (loginUser !== "admin") {
+                alert("Login noto'g'ri! (Login: admin)");
+                return;
+            }
+            if (passInput !== currentAdminPassword) {
+                alert("Parol noto'g'ri!");
+                return;
+            }
+            document.getElementById('login-view').classList.add('hidden');
+            document.getElementById('app-wrapper').classList.remove('hidden');
+            initApp();
+        }
+
+        function handleLogout() {
+            document.getElementById('dashboard-dropdown').classList.add('hidden');
+            document.getElementById('app-wrapper').classList.add('hidden');
+            document.getElementById('login-view').classList.remove('hidden');
+            document.getElementById('login-password').value = '';
+        }
+
+        function openPasswordModal() {
+            document.getElementById('login-dropdown').classList.add('hidden');
+            document.getElementById('dashboard-dropdown').classList.add('hidden');
+            document.getElementById('current-password').value = '';
+            document.getElementById('new-password').value = '';
+            document.getElementById('confirm-password').value = '';
+            const modal = document.getElementById('password-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePasswordModal() {
+            const modal = document.getElementById('password-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveNewPassword() {
+            const curPass = document.getElementById('current-password').value;
+            const newPass = document.getElementById('new-password').value;
+            const confPass = document.getElementById('confirm-password').value;
+
+            if (curPass !== currentAdminPassword) {
+                alert("Joriy parol noto'g'ri kiritildi!");
+                return;
+            }
+            if (!newPass || newPass.length < 6) {
+                alert("Yangi parol kamida 6 ta belgidan iborat bo'lishi kerak!");
+                return;
+            }
+            if (newPass !== confPass) {
+                alert("Yangi parollar bir xil emas!");
+                return;
+            }
+
+            currentAdminPassword = newPass;
+            localStorage.setItem('educore_admin_pass', newPass);
+            alert("Parol muvaffaqiyatli o'zgartirildi!");
+            closePasswordModal();
+        }
+
+        function initApp() {
+            updateLiveDate();
+            renderDashboard();
+            renderStudents();
+            renderGroups();
+            renderAttendance();
+            renderHomework();
+            renderSchedule();
+            renderPlans();
+            renderPayments();
+            renderExams();
+            updateGroupFilters();
+            updateModalExamStudentSelect();
+            updateScheduleModalGroups();
+            updatePlanModalGroups();
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById('tab-' + tabId);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('aside nav button').forEach(btn => {
+                btn.classList.remove('active-tab', 'text-white');
+                btn.classList.add('opacity-80');
+            });
+            const activeBtn = document.getElementById('nav-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.add('active-tab');
+                activeBtn.classList.remove('opacity-80');
+            }
+            document.getElementById('header-title').innerText = activeBtn ? activeBtn.querySelector('span').innerText : 'Bosh sahifa';
+            if (tabId === 'imtihonlar') updateModalExamStudentSelect();
+        }
+
+        // Student Modal
+        function openStudentModal() {
+            if (groupsData.length === 0) { alert("Avval Guruhlar bo'limidan guruh qo'shing!"); return; }
+            document.getElementById('modal-student-firstname').value = '';
+            document.getElementById('modal-student-lastname').value = '';
+            document.getElementById('modal-student-age').value = '';
+            document.getElementById('modal-student-phone').value = '+998';
+            document.getElementById('modal-student-parentphone').value = '+998';
+            document.getElementById('modal-student-fee').value = '500000';
+            document.getElementById('modal-student-grand').checked = false;
+            
+            const container = document.getElementById('student-groups-container');
+            container.innerHTML = '';
+            addStudentGroupRow();
+
+            document.getElementById('student-modal').classList.remove('hidden');
+            document.getElementById('student-modal').classList.add('flex');
+        }
+
+        function closeStudentModal() { document.getElementById('student-modal').classList.add('hidden'); }
+
+        function addStudentGroupRow() {
+            const container = document.getElementById('student-groups-container');
+            let groupOptions = '<option value="">Guruhni tanlang...</option>';
+            groupsData.forEach(g => { groupOptions += `<option value="${g.name}">${g.name} (${g.subject})</option>`; });
+
+            const row = document.createElement('div');
+            row.className = 'p-3 rounded-xl custom-input flex items-center justify-between gap-3 student-group-row';
+            row.innerHTML = `
+                <select class="custom-input px-3 py-2 rounded-xl text-xs flex-1 row-group-select">${groupOptions}</select>
+                <input type="text" placeholder="Fan" value="Kimyo" class="custom-input px-3 py-2 rounded-xl text-xs w-36 row-subject">
+                <input type="number" placeholder="Oylik" value="300000" class="custom-input px-3 py-2 rounded-xl text-xs w-28 row-fee">
+                <button onclick="removeStudentGroupRow(this)" class="p-2 bg-rose-500/20 text-rose-400 rounded-xl">🗑️</button>
+            `;
+            container.appendChild(row);
+        }
+
+        function removeStudentGroupRow(btn) {
+            const rows = document.querySelectorAll('.student-group-row');
+            if (rows.length > 1) {
+                btn.closest('.student-group-row').remove();
+            } else {
+                alert("Kamida bitta guruh tanlanishi kerak!");
+            }
+        }
+
+        function saveStudent() {
+            const fname = document.getElementById('modal-student-firstname').value.trim();
+            const lname = document.getElementById('modal-student-lastname').value.trim();
+            if (!fname || !lname) { alert('Ism va familiya kiritilishi shart!'); return; }
+
+            const fullName = `${fname} ${lname}`;
+            const firstRowSelect = document.querySelector('.row-group-select');
+            const groupName = firstRowSelect ? firstRowSelect.value : (groupsData[0] ? groupsData[0].name : '1-guruh');
+            if (!groupName) { alert('Guruhni tanlang!'); return; }
+
+            const fee = Number(document.getElementById('modal-student-fee').value) || 500000;
+            const isGrand = document.getElementById('modal-student-grand').checked;
+            const finalFee = isGrand ? 0 : fee;
+
+            studentsData.push({ 
+                id: Date.now(), 
+                name: fullName, 
+                group: groupName, 
+                fee: finalFee, 
+                paid: 0 
+            });
+            saveState();
+closeStudentModal();
+
+            closeStudentModal();
+            initApp();
+            alert("O'quvchi muvaffaqiyatli qo'shildi!");
+        }
+
+       function deleteStudent(id) {
+    studentsData = studentsData.filter(s => s.id !== id);
+    saveState();
+    initApp();
+}
+
+        // Group Modal
+        function openGroupModal() {
+            document.getElementById('group-modal').classList.remove('hidden');
+            document.getElementById('group-modal').classList.add('flex');
+        }
+        function closeGroupModal() { document.getElementById('group-modal').classList.add('hidden'); }
+        function saveGroup() {
+            const name = document.getElementById('modal-group-name').value.trim();
+            if (!name) { alert('Guruh nomi kiritilmadi!'); return; }
+            const subject = document.getElementById('modal-group-subject').value || 'Kimyo';
+            const teacher = document.getElementById('modal-group-teacher').value || 'Hamroqulov Hamid';
+            const payment = Number(document.getElementById('modal-group-payment').value) || 300000;
+
+            groupsData.push({ id: Date.now(), name, subject, teacher, payment });
+            saveState();
+            document.getElementById('modal-group-name').value = '';
+            closeGroupModal();
+            initApp();
+        }
+        function deleteGroup(id) { groupsData = groupsData.filter(g => g.id !== id); initApp(); }
+
+        // Exam Modal
+        function openExamModal() {
+            updateModalExamStudentSelect();
+            if (studentsData.length === 0) { alert("Avval o'quvchi qo'shing!"); return; }
+            document.getElementById('exam-modal').classList.remove('hidden');
+            document.getElementById('exam-modal').classList.add('flex');
+        }
+        function closeExamModal() { document.getElementById('exam-modal').classList.add('hidden'); }
+        function saveExam() {
+            const studentId = document.getElementById('modal-exam-student').value;
+            if (!studentId) { alert("O'quvchini tanlang!"); return; }
+            const student = studentsData.find(s => s.id == studentId);
+            const subject = document.getElementById('modal-exam-subject').value || 'Kimyo';
+            const score = Number(document.getElementById('modal-exam-score').value) || 0;
+            const maxScore = Number(document.getElementById('modal-exam-max').value) || 100;
+            const date = document.getElementById('modal-exam-date').value || '2026-11-27';
+            let percentage = Math.round((score / maxScore) * 100);
+
+            examsData.push({ id: Date.now(), studentName: student.name, group: student.group, subject, score, maxScore, percentage, date });
+            closeExamModal();
+            renderExams();
+        }
+        function deleteExam(id) { examsData = examsData.filter(e => e.id !== id); renderExams(); }
+
+        // ==========================================
+        // DARS JADVALI (SCHEDULE)
+        // ==========================================
+        function openScheduleModal() {
+            if (groupsData.length === 0) { alert("Avval Guruhlar bo'limidan guruh qo'shing!"); return; }
+            updateScheduleModalGroups();
+            document.getElementById('schedule-modal').classList.remove('hidden');
+            document.getElementById('schedule-modal').classList.add('flex');
+        }
+        function closeScheduleModal() { document.getElementById('schedule-modal').classList.add('hidden'); }
+        
+        function updateScheduleModalGroups() {
+            const sel = document.getElementById('modal-sch-group');
+            if (!sel) return;
+            let opts = '<option value="">— Guruh tanlang —</option>';
+            groupsData.forEach(g => { opts += `<option value="${g.name}">${g.name} (${g.subject})</option>`; });
+            sel.innerHTML = opts;
+        }
+
+        function saveSchedule() {
+            const group = document.getElementById('modal-sch-group').value;
+            if (!group) { alert("Guruhni tanlang!"); return; }
+            const subject = document.getElementById('modal-sch-subject').value || 'Kimyo';
+            const teacher = document.getElementById('modal-sch-teacher').value || 'Hamroqulov Hamid';
+            const day = document.getElementById('modal-sch-day').value;
+            const room = document.getElementById('modal-sch-room').value || '203-xona';
+            const startTime = document.getElementById('modal-sch-start').value || '08:00';
+            const endTime = document.getElementById('modal-sch-end').value || '11:00';
+            const note = document.getElementById('modal-sch-note').value;
+
+            scheduleData.push({ id: Date.now(), group, subject, teacher, day, room, startTime, endTime, note });
+            closeScheduleModal();
+            renderSchedule();
+            alert("Dars jadvalga qo'shildi!");
+        }
+
+        function deleteSchedule(id) {
+            saveState();
+            scheduleData = scheduleData.filter(s => s.id !== id);
+            renderSchedule();
+        }
+
+        function renderSchedule() {
+            const container = document.getElementById('schedule-container');
+            const gFilter = document.getElementById('sch-filter-group').value;
+            const sFilter = document.getElementById('sch-filter-subject').value;
+            const dFilter = document.getElementById('sch-filter-day').value;
+            const tFilter = document.getElementById('sch-filter-teacher').value;
+
+            let filtered = scheduleData.filter(s => 
+                (gFilter === '' || s.group === gFilter) &&
+                (sFilter === '' || s.subject === sFilter) &&
+                (dFilter === '' || s.day === dFilter) &&
+                (tFilter === '' || s.teacher === tFilter)
+            );
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="glass-panel rounded-2xl p-8 text-center opacity-60 text-sm">Hozircha dars jadvali kiritilmagan. Yuqoridagi "+ Dars qo'shish" tugmasini bosing.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => `
+                <div class="glass-panel rounded-2xl p-5 border-l-4 border-indigo-500 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2">
+                            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 font-bold text-xs">📚 ${item.subject}</span>
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-bold text-xs">👥 ${item.group}</span>
+                            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs">📍 ${item.room}</span>
+                        </div>
+                        <h4 class="text-base font-bold pt-1">⏰ ${item.startTime} - ${item.endTime} &nbsp;|&nbsp; 🗓️ ${item.day}</h4>
+                        <p class="text-xs opacity-70">Ustoz: ${item.teacher} ${item.note ? '— ' + item.note : ''}</p>
+                    </div>
+                    <button onclick="deleteSchedule(${item.id})" class="p-2.5 rounded-xl bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 transition">🗑️ O'chirish</button>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // ISH REJA (PLANS)
+        // ==========================================
+        function openPlanModal() {
+            if (groupsData.length === 0) { alert("Avval Guruhlar bo'limidan guruh qo'shing!"); return; }
+            const sel = document.getElementById('modal-plan-group');
+            let opts = '<option value="">— Guruh tanlang —</option>';
+            groupsData.forEach(g => { opts += `<option value="${g.name}">${g.name} (${g.subject})</option>`; });
+            sel.innerHTML = opts;
+
+            document.getElementById('plan-modal').classList.remove('hidden');
+            document.getElementById('plan-modal').classList.add('flex');
+        }
+        function closePlanModal() { document.getElementById('plan-modal').classList.add('hidden'); }
+
+        function savePlan() {
+            const group = document.getElementById('modal-plan-group').value;
+            if (!group) { alert("Guruhni tanlang!"); return; }
+            const subject = document.getElementById('modal-plan-subject').value || 'Kimyo';
+            const date = document.getElementById('modal-plan-date').value || '2026-11-27';
+            const topic = document.getElementById('modal-plan-topic').value.trim();
+            if (!topic) { alert("Mavzuni kiriting!"); return; }
+
+            plansData.push({ id: Date.now(), group, subject, date, topic, status: 'Kutilmoqda' });
+            closePlanModal();
+            renderPlans();
+            alert("Ish reja muvaffaqiyatli qo'shildi!");
+        }
+
+        function togglePlanStatus(id) {
+            saveState();
+            const p = plansData.find(item => item.id === id);
+            if (p) {
+                p.status = p.status === 'O\'tildi' ? 'Kutilmoqda' : 'O\'tildi';
+                renderPlans();
+            }
+        }
+
+        function deletePlan(id) {
+            plansData = plansData.filter(p => p.id !== id);
+            saveState();
+            renderPlans();
+        }
+
+        function renderPlans() {
+            const tbody = document.getElementById('plans-tbody');
+            const dFilter = document.getElementById('plan-filter-date').value;
+            const gFilter = document.getElementById('plan-filter-group').value;
+
+            let filtered = plansData.filter(p => 
+                (dFilter === '' || p.date === dFilter) &&
+                (gFilter === '' || p.group === gFilter)
+            );
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-12 text-center opacity-60 text-sm">Bu kunga reja kiritilmagan.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(p => `
+                <tr class="hover:bg-indigo-500/5">
+                    <td class="py-3.5 font-semibold">${p.date}</td>
+                    <td><span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs">${p.group}</span></td>
+                    <td>${p.subject}</td>
+                    <td class="font-medium">${p.topic}</td>
+                    <td>
+                        <button onclick="togglePlanStatus(${p.id})" class="px-3 py-1 rounded-full text-xs font-bold ${p.status === 'O\'tildi' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-amber-500/20 text-amber-400 border border-amber-500/30'}">
+                            ${p.status === 'O\'tildi' ? '✓ O\'tildi' : '⏳ Kutilmoqda'}
+                        </button>
+                    </td>
+                    <td class="text-right"><button onclick="deletePlan(${p.id})" class="p-2 hover:bg-rose-500/10 rounded-lg text-rose-500">🗑️</button></td>
+                </tr>
+            `).join('');
+        }
+
+        // ==========================================
+        // UY VAZIFA (HOMEWORK)
+        // ==========================================
+        function renderHomework() {
+            const tbody = document.getElementById('homework-tbody');
+            const gFilter = document.getElementById('hw-group-filter').value;
+            let filtered = studentsData.filter(s => gFilter === '' || s.group === gFilter);
+
+            let doneCount = 0, partialCount = 0, noneCount = 0, unmarkedCount = 0;
+            filtered.forEach(s => {
+                if (s.hwStatus === 'done') doneCount++;
+                else if (s.hwStatus === 'partial') partialCount++;
+                else if (s.hwStatus === 'none') noneCount++;
+                else unmarkedCount++;
+            });
+
+            document.getElementById('hw-stat-done').innerText = doneCount;
+            document.getElementById('hw-stat-partial').innerText = partialCount;
+            document.getElementById('hw-stat-none').innerText = noneCount;
+            document.getElementById('hw-stat-unmarked').innerText = unmarkedCount;
+
+            if (!tbody) return;
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" class="py-6 text-center opacity-60 text-sm">O'quvchilar mavjud emas.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map((s, idx) => `
+                <tr>
+                    <td class="py-3.5">${idx + 1}</td>
+                    <td class="py-3.5 flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold text-xs">${s.name[0]}</div>
+                        <span class="font-semibold">${s.name}</span>
+                    </td>
+                    <td><span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-400 text-xs">${s.group}</span></td>
+                    <td class="text-center"><input type="radio" name="hw_${s.id}" ${s.hwStatus==='done'?'checked':''} onclick="setHwStatus(${s.id}, 'done')" class="accent-emerald-500 w-4 h-4 cursor-pointer"></td>
+                    <td class="text-center"><input type="radio" name="hw_${s.id}" ${s.hwStatus==='partial'?'checked':''} onclick="setHwStatus(${s.id}, 'partial')" class="accent-amber-500 w-4 h-4 cursor-pointer"></td>
+                    <td class="text-center"><input type="radio" name="hw_${s.id}" ${s.hwStatus==='none'?'checked':''} onclick="setHwStatus(${s.id}, 'none')" class="accent-rose-500 w-4 h-4 cursor-pointer"></td>
+                    <td class="text-center">
+                        <div class="flex items-center justify-center gap-1">
+                            <input type="number" value="${s.hwScore || 0}" onchange="setHwScore(${s.id}, this.value)" class="custom-input w-16 px-2 py-1 rounded-lg text-center text-xs">
+                            <span class="text-amber-400">⭐</span>
+                        </div>
+                    </td>
+                    <td><input type="text" value="${s.hwNote || ''}" onchange="setHwNote(${s.id}, this.value)" placeholder="izoh (ixtiyoriy)..." class="custom-input w-full px-3 py-1.5 rounded-xl text-xs"></td>
+                </tr>
+            `).join('');
+        }
+
+        function setHwStatus(id, status) {
+            const s = studentsData.find(item => item.id === id);
+            if (s) { s.hwStatus = status; renderHomework(); }
+        }
+        function setHwScore(id, val) {
+            const s = studentsData.find(item => item.id === id);
+            if (s) s.hwScore = Number(val);
+            saveState();
+        }
+        function setHwNote(id, val) {
+            const s = studentsData.find(item => item.id === id);
+            if (s) s.hwNote = val;
+            saveState();
+        }
+        function setAllHw(status) {
+            studentsData.forEach(s => s.hwStatus = 'done');
+            renderHomework();
+            saveState();
+        }
+        function clearHomework() {
+            studentsData.forEach(s => { delete s.hwStatus; delete s.hwScore; delete s.hwNote; });
+            renderHomework();
+            saveState();
+        }
+
+        // ==========================================
+        // SERTIFIKAT TAYYORLASH VA PDF YUKLAB OLISH
+        // ==========================================
+        function openCertModal() {
+            if (groupsData.length === 0) {
+                alert("Avval Guruhlar bo'limidan guruh qo'shing!");
+                return;
+            }
+            const groupSel = document.getElementById('cert-group-select');
+            groupSel.innerHTML = groupsData.map(g => `<option value="${g.name}">${g.name}</option>`).join('');
+            
+            const modal = document.getElementById('cert-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            onCertGroupChange();
+        }
+
+        function closeCertModal() {
+            const modal = document.getElementById('cert-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function onCertGroupChange() {
+            const selectedGroup = document.getElementById('cert-group-select').value;
+            const examSel = document.getElementById('cert-exam-select');
+            
+            const groupExams = examsData.filter(e => e.group === selectedGroup);
+            const uniqueExams = [];
+            const seen = new Set();
+
+            groupExams.forEach(e => {
+                const key = `${e.subject}|${e.date}`;
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    uniqueExams.push({ key, label: `${e.subject} (${e.date})` });
+                }
+            });
+
+            let opts = `<option value="all">Barcha imtihonlar (o'rtacha)</option>`;
+            uniqueExams.forEach(ex => {
+                opts += `<option value="${ex.key}">${ex.label}</option>`;
+            });
+            examSel.innerHTML = opts;
+
+            generateCertificates();
+        }
+
+        function generateCertificates() {
+            const selectedGroup = document.getElementById('cert-group-select').value;
+            const selectedExam = document.getElementById('cert-exam-select').value;
+            const winnersBar = document.getElementById('cert-winners-bar');
+            const certsContainer = document.getElementById('certificates-list');
+
+            const groupStudents = studentsData.filter(s => s.group === selectedGroup);
+            let groupExams = examsData.filter(e => e.group === selectedGroup);
+
+            let examTitleText = "Imtihon natijalari";
+            let certDateText = new Date().toLocaleDateString('ru-RU');
+
+            if (selectedExam !== "all") {
+                const [subj, dt] = selectedExam.split('|');
+                groupExams = groupExams.filter(e => e.subject === subj && e.date === dt);
+                examTitleText = subj;
+                certDateText = dt.split('-').reverse().join('.');
+            } else if (groupExams.length > 0) {
+                certDateText = groupExams[groupExams.length - 1].date.split('-').reverse().join('.');
+            }
+
+            let rankings = groupStudents.map(s => {
+                const sExams = groupExams.filter(e => e.studentName === s.name);
+                if (sExams.length === 0) return { name: s.name, avg: 0, hasExam: false };
+                const sum = sExams.reduce((acc, cur) => acc + cur.percentage, 0);
+                return { name: s.name, avg: Math.round(sum / sExams.length), hasExam: true };
+            });
+
+            const activeRankings = rankings.filter(r => r.hasExam);
+            const finalPool = activeRankings.length > 0 ? activeRankings : rankings;
+            finalPool.sort((a, b) => b.avg - a.avg);
+
+            const top3 = finalPool.slice(0, 3);
+
+            if (top3.length === 0) {
+                winnersBar.innerHTML = `<div class="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-sm text-center">Bu guruhda hali o'quvchilar mavjud emas.</div>`;
+                certsContainer.innerHTML = '';
+                return;
+            }
+
+            const medals = [
+                { place: 1, icon: '🥇', colorClass: 'text-amber-400', titleClass: 'cert-title-gold', borderCol: '#f59e0b', badgeBg: 'from-amber-400 to-amber-600' },
+                { place: 2, icon: '🥈', colorClass: 'text-slate-300', titleClass: 'cert-title-silver', borderCol: '#94a3b8', badgeBg: 'from-slate-300 to-slate-500' },
+                { place: 3, icon: '🥉', colorClass: 'text-orange-400', titleClass: 'cert-title-bronze', borderCol: '#ea580c', badgeBg: 'from-orange-400 to-orange-700' }
+            ];
+
+            winnersBar.innerHTML = top3.map((w, idx) => {
+                const m = medals[idx];
+                return `
+                    <div class="flex items-center justify-between px-4 py-3 rounded-xl custom-input border border-slate-500/20 text-sm">
+                        <div class="flex items-center gap-3">
+                            <span class="text-xl">${m.icon}</span>
+                            <span class="font-bold">${w.name} — <span class="${m.colorClass}">${w.avg}%</span></span>
+                        </div>
+                        <span class="text-xs opacity-60">${m.place}-o'rin</span>
+                    </div>
+                `;
+            }).join('');
+
+            certsContainer.innerHTML = top3.map((w, idx) => {
+                const m = medals[idx];
+                const certId = `certificate-card-${m.place}`;
+                return `
+                    <div class="space-y-3">
+                        <div id="${certId}" class="cert-bg rounded-2xl p-8 md:p-12 text-center text-white shadow-2xl border-2 relative mx-auto" style="border-color: ${m.borderCol}; max-width: 780px;">
+                            <div class="border border-white/20 rounded-xl p-6 md:p-10 relative">
+                                <div class="absolute top-3 left-3 w-8 h-8 border-t-2 border-l-2 rounded-tl-lg" style="border-color: ${m.borderCol};"></div>
+                                <div class="absolute top-3 right-3 w-8 h-8 border-t-2 border-r-2 rounded-tr-lg" style="border-color: ${m.borderCol};"></div>
+                                <div class="absolute bottom-3 left-3 w-8 h-8 border-b-2 border-l-2 rounded-bl-lg" style="border-color: ${m.borderCol};"></div>
+                                <div class="absolute bottom-3 right-3 w-8 h-8 border-b-2 border-r-2 rounded-br-lg" style="border-color: ${m.borderCol};"></div>
+
+                                <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none opacity-[0.06]">
+                                    <span class="text-7xl md:text-8xl font-black tracking-wider">EduCore</span>
+                                </div>
+
+                                <p class="text-xs md:text-sm font-bold tracking-[0.2em] uppercase text-indigo-200">KIMYO VA BIOLOGIYA KURSI</p>
+                                <p class="text-[10px] tracking-[0.3em] text-amber-400/80 uppercase mt-1 mb-4">EDUCORE.UZ</p>
+
+                                <h2 class="text-4xl md:text-5xl font-extrabold tracking-widest uppercase mb-6 ${m.titleClass}">SERTIFIKAT</h2>
+
+                                <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-b ${m.badgeBg} flex items-center justify-center text-2xl font-black text-slate-900 shadow-lg mb-2 border-2 border-white/40">
+                                    ${m.place}
+                                </div>
+                                <p class="text-xs font-extrabold tracking-widest uppercase mb-4 ${m.colorClass}">${m.place}-O'RIN</p>
+
+                                <p class="text-xs text-indigo-200/80 mb-2">Ushbu sertifikat bilan taqdirlanadi</p>
+                                
+                                <h3 class="cert-student-name text-3xl md:text-4xl font-bold text-white mb-4 tracking-wide">
+                                    ${w.name}
+                                </h3>
+
+                                <p class="text-xs md:text-sm text-indigo-100/90 max-w-lg mx-auto mb-8 leading-relaxed">
+                                    «${selectedGroup}» guruhida o'tkazilgan «${examTitleText}» imtihonida ${m.place}-o'rinni egallagani uchun
+                                </p>
+
+                                <div class="flex items-end justify-between pt-4 border-t border-white/15 text-xs">
+                                    <div class="text-left">
+                                        <p class="text-indigo-300/70 text-[10px]">Sana:</p>
+                                        <p class="font-semibold">${certDateText}</p>
+                                    </div>
+                                    <div class="text-center">
+                                        <p class="text-sm md:text-base font-bold ${m.colorClass}">Natija: ${w.avg}%</p>
+                                        <p class="text-[10px] text-indigo-300/60 mt-0.5">EduCore</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="font-semibold border-b border-white/30 pb-0.5 px-2">Hamroqulov Hamid</p>
+                                        <p class="text-[9px] text-indigo-300/60 mt-0.5">O'quv markaz rahbari</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between px-4 py-2 rounded-xl bg-indigo-500/5 border border-slate-500/20 max-w-[780px] mx-auto">
+                            <div class="flex items-center gap-2 text-sm font-bold">
+                                <span>${m.icon}</span>
+                                <span>${w.name}</span>
+                            </div>
+                            <button onclick="downloadCertificatePDF('${certId}', '${w.name}', ${m.place})" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center gap-2 transition">
+                                <span>📥</span>
+                                <span>Yuklab olish (PDF)</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function downloadCertificatePDF(elementId, studentName, place) {
+            const element = document.getElementById(elementId);
+            const opt = {
+                margin:       0.3,
+                filename:     `Sertifikat_${place}-orin_${studentName.replace(/\s+/g, '_')}.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true, backgroundColor: '#0f1029' },
+                jsPDF:        { unit: 'in', format: 'a4', orientation: 'landscape' }
+            };
+            html2pdf().set(opt).from(element).save();
+        }
+
+        function openReportModal() {
+            document.getElementById('report-modal').classList.remove('hidden');
+            document.getElementById('report-modal').classList.add('flex');
+            generateReportData();
+        }
+        function closeReportModal() { document.getElementById('report-modal').classList.add('hidden'); }
+
+        function generateReportData() {
+            document.getElementById('report-total-exams').innerText = examsData.length + " ta";
+            document.getElementById('report-total-students').innerText = studentsData.length + " nafar";
+
+            let studentStats = {};
+            studentsData.forEach(s => { studentStats[s.name] = { totalPct: 0, count: 0 }; });
+            examsData.forEach(e => {
+                if (!studentStats[e.studentName]) studentStats[e.studentName] = { totalPct: 0, count: 0 };
+                studentStats[e.studentName].totalPct += e.percentage;
+                studentStats[e.studentName].count += 1;
+            });
+
+            let reportList = [], globalPctSum = 0, globalCount = 0;
+            Object.keys(studentStats).forEach(name => {
+                let data = studentStats[name];
+                let avg = data.count > 0 ? (data.totalPct / data.count).toFixed(1) : 0;
+                if (data.count > 0) { globalPctSum += Number(avg); globalCount++; }
+                reportList.push({ name, avg: Number(avg) });
+            });
+
+            reportList.sort((a, b) => b.avg - a.avg);
+            let overallAvg = globalCount > 0 ? (globalPctSum / globalCount).toFixed(1) : 0;
+            document.getElementById('report-avg-score').innerText = overallAvg + "%";
+
+            const tbody = document.getElementById('report-table-tbody');
+            if (reportList.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center opacity-60 text-sm">Natijalar mavjud emas.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = reportList.map((r, idx) => `
+                <tr class="hover:bg-indigo-500/5">
+                    <td class="p-3 font-bold">${idx + 1}</td>
+                    <td class="p-3 font-semibold">${r.name}</td>
+                    <td class="p-3 text-center text-emerald-500 font-bold">${r.avg}%</td>
+                    <td class="p-3 text-center">${idx + 1}</td>
+                </tr>
+            `).join('');
+        }
+
+        function updateGroupFilters() {
+            const sels = [
+                document.getElementById('student-group-filter'),
+                document.getElementById('attendance-group-filter'),
+                document.getElementById('exam-group-filter'),
+                document.getElementById('hw-group-filter'),
+                document.getElementById('sch-filter-group'),
+                document.getElementById('plan-filter-group')
+            ];
+            sels.forEach(elem => {
+                if (elem) {
+                    let opts = '<option value="">Barcha guruhlar</option>';
+                    groupsData.forEach(g => { opts += `<option value="${g.name}">${g.name}</option>`; });
+                    elem.innerHTML = opts;
+                }
+            });
+        }
+
+        function updatePlanModalGroups() {
+            const sel = document.getElementById('modal-plan-group');
+            if (!sel) return;
+            let opts = '<option value="">— Guruh tanlang —</option>';
+            groupsData.forEach(g => { opts += `<option value="${g.name}">${g.name} (${g.subject})</option>`; });
+            sel.innerHTML = opts;
+        }
+
+        function updateModalExamStudentSelect() {
+            const sel = document.getElementById('modal-exam-student');
+            if (!sel) return;
+            let opts = '<option value="">O\'quvchini tanlang...</option>';
+            studentsData.forEach(s => { opts += `<option value="${s.id}">${s.name} (${s.group})</option>`; });
+            sel.innerHTML = opts;
+        }
+
+        function addPayment(id) {
+            if (!isNaN(amount) && amount > 0) {
+    s.paid += amount;
+    saveState();
+    initApp();
+    alert("To'lov muvaffaqiyatli qo'shildi!");
+}
+            const s = studentsData.find(item => item.id === id);
+            if (!s) return;
+            let debt = s.fee - s.paid;
+            let amountStr = prompt(`${s.name} uchun to'lov summasini kiriting (Qolgan qarz: ${debt} so'm):`, debt);
+            if (amountStr !== null) {
+                let amount = Number(amountStr);
+                if (!isNaN(amount) && amount > 0) { s.paid += amount; initApp(); alert("To'lov muvaffaqiyatli qo'shildi!"); }
+            }
+        }
+
+        function renderDashboard() {
+            const debtors = studentsData.filter(s => s.paid < s.fee);
+            const alertBanner = document.getElementById('debtor-alert-banner');
+            const alertText = document.getElementById('debtor-alert-text');
+            const debtorsTitle = document.getElementById('debtors-title');
+            if (debtorsTitle) debtorsTitle.innerText = `Qarzdorlar (${debtors.length} ta)`;
+            if (debtors.length > 0) {
+                if (alertBanner) alertBanner.style.display = 'flex';
+                if (alertText) alertText.innerText = `${debtors.length} ta o'quvchining to'lov muddati o'tib ketgan!`;
+            } else { if (alertBanner) alertBanner.style.display = 'none'; }
+
+            const tbody = document.getElementById('home-debtors-tbody');
+            if (!tbody) return;
+            if (debtors.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center opacity-60 text-sm">Hozircha qarzdor o'quvchilar yo'q.</td></tr>`;
+            } else {
+                tbody.innerHTML = debtors.map(s => `
+                    <tr>
+                        <td class="py-3.5 flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold text-xs">${s.name[0]}</div>
+                            <span class="font-semibold">${s.name}</span>
+                        </td>
+                        <td>${s.group}</td>
+                        <td>${s.fee.toLocaleString()} so'm</td>
+                        <td><span class="text-rose-500 font-bold">${(s.fee - s.paid).toLocaleString()} so'm</span></td>
+                        <td><span class="px-3 py-1 rounded-full bg-rose-500/20 text-rose-500 text-xs border border-rose-500/30">🔴 Kechikkan</span></td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        function renderStudents() {
+            const tbody = document.getElementById('students-tbody');
+            const search = document.getElementById('student-search').value.toLowerCase();
+            const groupFilter = document.getElementById('student-group-filter').value;
+            let filtered = studentsData.filter(s => s.name.toLowerCase().includes(search) && (groupFilter === '' || s.group === groupFilter));
+            document.getElementById('student-count-badge').innerText = `${filtered.length} ta`;
+            if (!tbody) return;
+            if (filtered.length === 0) { tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center opacity-60 text-sm">O'quvchilar topilmadi.</td></tr>`; return; }
+            tbody.innerHTML = filtered.map((s, idx) => `
+                <tr>
+                    <td class="py-3.5">${idx + 1}</td>
+                    <td class="py-3.5 flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold text-xs">${s.name[0]}</div>
+                        <span class="font-semibold">${s.name}</span>
+                    </td>
+                    <td><span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-400 text-xs">${s.group}</span></td>
+                    <td>${s.fee.toLocaleString()} so'm</td>
+                    <td>${s.paid.toLocaleString()} so'm</td>
+                    <td><span class="px-3 py-1 rounded-full ${s.paid < s.fee ? 'bg-rose-500/20 text-rose-500 border border-rose-500/30' : 'bg-emerald-500/20 text-emerald-500 border border-emerald-500/30'} text-xs">${s.paid < s.fee ? 'Qarzi bor' : "To'langan"}</span></td>
+                    <td class="text-right"><button onclick="deleteStudent(${s.id})" class="p-2 hover:bg-indigo-500/10 rounded-lg text-rose-500">🗑️</button></td>
+                </tr>
+            `).join('');
+        }
+        function filterStudents() { renderStudents(); }
+
+        function renderGroups() {
+            const tbody = document.getElementById('groups-tbody');
+            document.getElementById('group-count-badge').innerText = `${groupsData.length} ta`;
+            if (!tbody) return;
+            if (groupsData.length === 0) { tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center opacity-60 text-sm">Hozircha guruhlar qo'shilmagan.</td></tr>`; return; }
+            tbody.innerHTML = groupsData.map((g, idx) => `
+                <tr>
+                    <td class="py-3.5">${idx + 1}</td>
+                    <td class="py-3.5 font-bold">👥 ${g.name}</td>
+                    <td>📚 ${g.subject}</td>
+                    <td>👨‍🏫 ${g.teacher}</td>
+                    <td><span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-400 text-xs">${studentsData.filter(s => s.group === g.name).length} ta</span></td>
+                    <td>${g.payment.toLocaleString()} so'm</td>
+                    <td class="text-right"><button onclick="deleteGroup(${g.id})" class="p-2 hover:bg-indigo-500/10 rounded-lg text-rose-500">🗑️</button></td>
+                </tr>
+            `).join('');
+        }
+
+        function renderPayments() {
+            const tbody = document.getElementById('payments-tbody');
+            if (!tbody) return;
+            if (studentsData.length === 0) { tbody.innerHTML = `<tr><td colspan="8" class="py-6 text-center opacity-60 text-sm">Hozircha o'quvchilar yo'q.</td></tr>`; return; }
+            tbody.innerHTML = studentsData.map((s, idx) => {
+                let debt = s.fee - s.paid, isDebt = debt > 0;
+                return `
+                    <tr>
+                        <td class="py-3.5">${idx + 1}</td>
+                        <td class="py-3.5 flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold text-xs">${s.name[0]}</div>
+                            <span class="font-semibold">${s.name}</span>
+                        </td>
+                        <td><span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-400 text-xs">${s.group}</span></td>
+                        <td>${s.fee.toLocaleString()} so'm</td>
+                        <td>${s.paid.toLocaleString()} so'm</td>
+                        <td><span class="${isDebt ? 'text-rose-500 font-bold' : 'text-emerald-500'}">${isDebt ? debt.toLocaleString() + " so'm qarz" : "Qarz yo'q"}</span></td>
+                        <td><span class="px-3 py-1 rounded-full ${isDebt ? 'bg-rose-500/20 text-rose-500 border border-rose-500/30' : 'bg-emerald-500/20 text-emerald-500 border border-emerald-500/30'} text-xs">${isDebt ? '🔴 Qarzdor' : "✓ To'liq to'langan"}</span></td>
+                        <td class="text-right"><button onclick="addPayment(${s.id})" class="px-3 py-1.5 rounded-xl bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 text-xs font-semibold hover:bg-indigo-500/30">To'lov olish</button></td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderExams() {
+            const tbody = document.getElementById('exams-tbody');
+            const search = document.getElementById('exam-search').value.toLowerCase();
+            const groupFilter = document.getElementById('exam-group-filter').value;
+            const subjectFilter = document.getElementById('exam-subject-filter').value;
+            let filtered = examsData.filter(e => e.studentName.toLowerCase().includes(search) && (groupFilter === '' || e.group === groupFilter) && (subjectFilter === '' || e.subject === subjectFilter));
+            if (!tbody) return;
+            if (filtered.length === 0) { tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center opacity-60 text-sm">Hozircha imtihon natijalari topilmadi.</td></tr>`; return; }
+            tbody.innerHTML = filtered.map(e => `
+                <tr>
+                    <td class="py-3.5 flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold text-xs">${e.studentName[0]}</div>
+                        <span class="font-semibold">${e.studentName}</span>
+                    </td>
+                    <td>${e.subject}</td>
+                    <td>${e.date}</td>
+                    <td>${e.score.toFixed(1)} / ${e.maxScore}</td>
+                    <td>
+                        <div class="flex items-center gap-2">
+                            <div class="w-24 bg-indigo-500/20 h-2 rounded-full overflow-hidden">
+                                <div class="bg-indigo-500 h-full rounded-full" style="width: ${e.percentage}%"></div>
+                            </div>
+                            <span class="text-xs opacity-80">${e.percentage}%</span>
+                        </div>
+                    </td>
+                    <td class="text-right"><button onclick="deleteExam(${e.id})" class="p-2 hover:bg-indigo-500/10 rounded-lg text-rose-500">🗑️</button></td>
+                </tr>
+            `).join('');
+        }
+
+        function getAttendanceKey() {
+            const dateInput = document.getElementById('attendance-date');
+            return (dateInput && dateInput.value) ? dateInput.value : new Date().toISOString().split('T')[0];
+        }
+
+        function setAttendanceStatus(studentId, status) {
+            const dateKey = getAttendanceKey();
+            if (!attendanceData[dateKey] || typeof attendanceData[dateKey] !== 'object') {
+                attendanceData[dateKey] = {};
+            }
+            attendanceData[dateKey][studentId] = status;
+            saveState();
+        }
+
+        function setAllAttendance() {
+            const dateKey = getAttendanceKey();
+            const groupFilter = document.getElementById('attendance-group-filter').value;
+            if (!attendanceData[dateKey] || typeof attendanceData[dateKey] !== 'object') {
+                attendanceData[dateKey] = {};
+            }
+            studentsData.forEach(s => {
+                if (groupFilter === '' || s.group === groupFilter) {
+                    attendanceData[dateKey][s.id] = 'present';
+                }
+            });
+            saveState();
+            renderAttendance();
+        }
+
+        function renderAttendance() {
+            const tbody = document.getElementById('attendance-tbody');
+            const groupFilter = document.getElementById('attendance-group-filter').value;
+            const dateKey = getAttendanceKey();
+            const dayAtt = attendanceData[dateKey] || {};
+
+            let filtered = studentsData.filter(s => groupFilter === '' || s.group === groupFilter);
+            if (!tbody) return;
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center opacity-60 text-sm">O'quvchilar topilmadi.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map((s, idx) => {
+                const status = dayAtt[s.id] || 'present';
+                return `
+                    <tr>
+                        <td class="py-3.5">${idx + 1}</td>
+                        <td class="py-3.5 flex items-center gap-3">
+                            <div class="w-7 h-7 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold text-xs">${s.name[0]}</div>
+                            <span class="font-semibold">${s.name}</span>
+                        </td>
+                        <td><span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-400 text-xs">${s.group}</span></td>
+                        <td class="text-center"><input type="radio" name="att_${s.id}" ${status === 'present' ? 'checked' : ''} onchange="setAttendanceStatus(${s.id}, 'present')" class="accent-emerald-500 w-4 h-4 cursor-pointer"></td>
+                        <td class="text-center"><input type="radio" name="att_${s.id}" ${status === 'absent' ? 'checked' : ''} onchange="setAttendanceStatus(${s.id}, 'absent')" class="accent-rose-500 w-4 h-4 cursor-pointer"></td>
+                        <td class="text-center"><input type="radio" name="att_${s.id}" ${status === 'late' ? 'checked' : ''} onchange="setAttendanceStatus(${s.id}, 'late')" class="accent-amber-500 w-4 h-4 cursor-pointer"></td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+function buildStatePayload() {
+            return {
+                studentsData,
+                groupsData,
+                examsData,
+                scheduleData,
+                plansData,
+                attendanceData,
+                updatedAt: new Date().toISOString()
+            };
+        }
+
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(buildStatePayload()));
+        }
+
+        async function saveToCloudMenu() {
+            const btn = document.getElementById('sidebar-save-btn');
+            const label = btn ? btn.querySelector('span') : null;
+            const oldText = label ? label.innerText : 'Saqlash';
+
+            saveState();
+
+            if (btn) btn.disabled = true;
+            if (label) label.innerText = 'Saqlanmoqda...';
+
+            try {
+                const res = await fetch(JSONBIN_URL, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Master-Key': JSONBIN_API_KEY
+                    },
+                    body: JSON.stringify(buildStatePayload())
+                });
+
+                if (!res.ok) {
+                    throw new Error(`HTTP ${res.status}`);
+                }
+
+                alert("Barcha ma'lumotlar muvaffaqiyatli saqlandi!");
+            } catch (err) {
+                console.error("JSONBin saqlash xatosi:", err);
+                alert("Bulutga saqlashda xatolik yuz berdi: " + err.message);
+            } finally {
+                if (btn) btn.disabled = false;
+                if (label) label.innerText = oldText;
+            }
+        }
+
+        async function pullFromCloud() {
+            try {
+                const res = await fetch(`${JSONBIN_URL}/latest`, {
+                    method: 'GET',
+                    headers: { 'X-Master-Key': JSONBIN_API_KEY }
+                });
+                if (!res.ok) return;
+
+                const json = await res.json();
+                const record = json && json.record ? json.record : null;
+                if (!record || Object.keys(record).length === 0) return;
+
+                studentsData = Array.isArray(record.studentsData) ? record.studentsData : [];
+                groupsData = Array.isArray(record.groupsData) ? record.groupsData : [];
+                examsData = Array.isArray(record.examsData) ? record.examsData : [];
+                scheduleData = Array.isArray(record.scheduleData) ? record.scheduleData : [];
+                plansData = Array.isArray(record.plansData) ? record.plansData : [];
+                attendanceData = (record.attendanceData && typeof record.attendanceData === 'object') ? record.attendanceData : {};
+
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(buildStatePayload()));
+                initApp();
+            } catch (err) {
+                console.error("JSONBin yuklash xatosi:", err);
+            }
+        }
+
+// ============================================================
+// TELEGRAM BOT & JURNAL JADVAL RASM YUBORISH TIZIMI
+// ============================================================
+const TG_CONFIG = {
+    BOT_TOKEN: localStorage.getItem('tg_bot_token') || '9256462049:AAHKs5Jn52DiU4TTmBILrr2BriyS5PlqKVE',
+    CHANNEL_ID: localStorage.getItem('tg_channel_id') || '-1004398116368'
+};
+
+let currentExamTgMode = 'all';
+
+// 1. Jurnal ko'rinishidagi jadvalni PNG rasm (Blob) qilib chizish
+async function renderJournalTableBlob({ title, subtitle, columnHeader, rows }) {
+    const safeRows = rows.length ? rows : [{ name: "Ma'lumot kiritilmagan", value: "—" }];
+    const width = 1080;
+    const headerHeight = 165;
+    const tableHeadHeight = 56;
+    const rowHeight = 54;
+    const footerHeight = 64;
+    const height = headerHeight + tableHeadHeight + safeRows.length * rowHeight + footerHeight;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+
+    // Orqa fon
+    ctx.fillStyle = '#0b1026';
+    ctx.fillRect(0, 0, width, height);
+
+    // Yuqori sarlavha gradienti
+    const grad = ctx.createLinearGradient(0, 0, width, 0);
+    grad.addColorStop(0, '#1d4ed8');
+    grad.addColorStop(0.55, '#4338ca');
+    grad.addColorStop(1, '#6d28d9');
+    ctx.fillStyle = grad;
+    ctx.fillRect(36, 28, width - 72, 118);
+
+    // Sarlavha matnlari
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 30px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(title, 66, 78);
+
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx.font = '500 18px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(subtitle, 66, 115);
+
+    // Jadval sarlavhasi (Header)
+    const startY = headerHeight;
+    ctx.fillStyle = '#161e42';
+    ctx.fillRect(36, startY, width - 72, tableHeadHeight);
+
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(36, startY, width - 72, tableHeadHeight);
+
+    ctx.fillStyle = '#93c5fd';
+    ctx.font = 'bold 17px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('№', 58, startY + 35);
+    ctx.fillText('ISM FAMILIYA', 125, startY + 35);
+    ctx.fillText((columnHeader || "MA'LUMOT").toUpperCase(), 650, startY + 35);
+
+    // Vertikal ajratuvchi chiziqlar
+    const drawVLines = (y1, y2) => {
+        ctx.beginPath();
+        ctx.moveTo(108, y1);
+        ctx.lineTo(108, y2);
+        ctx.moveTo(625, y1);
+        ctx.lineTo(625, y2);
+        ctx.stroke();
+    };
+    drawVLines(startY, startY + tableHeadHeight);
+
+    // Jurnal qatorlari (har bir o'quvchi alohida katakda)
+    safeRows.forEach((row, idx) => {
+        const y = startY + tableHeadHeight + idx * rowHeight;
+        ctx.fillStyle = idx % 2 === 0 ? '#0f1636' : '#131c42';
+        ctx.fillRect(36, y, width - 72, rowHeight);
+
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+        ctx.strokeRect(36, y, width - 72, rowHeight);
+        drawVLines(y, y + rowHeight);
+
+        // Tartib raqami
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 17px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(String(idx + 1), 58, y + 34);
+
+        // Ism Familiya
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 18px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(String(row.name || '').slice(0, 34), 125, y + 34);
+
+        // Bo'lim ma'lumoti
+        const valText = String(row.value || '—');
+        ctx.fillStyle = valText.includes('Kelmagan') || valText.includes('Qarz') || valText.includes('Kechikkan')
+            ? '#fca5a5'
+            : '#86efac';
+        ctx.font = 'bold 18px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(valText.slice(0, 30), 650, y + 34);
+    });
+
+    // Pastki imzo chizig'i
+    const footY = height - 24;
+    ctx.fillStyle = '#64748b';
+    ctx.font = '500 15px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(`EduCore CRM • Jami: ${safeRows.length} ta yozuv`, 40, footY);
+    ctx.fillText(new Date().toLocaleString('uz-UZ'), width - 250, footY);
+
+    return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+}
+
+// 2. Telegram kanalga rasm yuborish (sendPhoto)
+async function sendBlobToTelegramChannel(blob, caption) {
+    const token = localStorage.getItem('tg_bot_token') || TG_CONFIG.BOT_TOKEN;
+    const chatId = localStorage.getItem('tg_channel_id') || TG_CONFIG.CHANNEL_ID;
+
+    if (!token || token.includes('BOT_TOKENINGIZ')) {
+        alert("Avval Telegram Bot Token va Kanal ID ni sozlang!");
+        return false;
+    }
+
+    const formData = new FormData();
+    formData.append('chat_id', chatId);
+    formData.append('photo', blob, 'jurnal-hisobot.png');
+    if (caption) formData.append('caption', caption);
+
+    const res = await fetch(`https://api.telegram.org/bot${token}/sendPhoto`, {
+        method: 'POST',
+        body: formData
+    });
+    const data = await res.json();
+    if (!data.ok) {
+        throw new Error(data.description || 'Telegram API xatosi');
+    }
+    return true;
+}
+
+// 3. Istalgan bo'limdagi jadvalni o'qib jurnal rasmi qilib yuborish
+async function sendActiveSectionToTelegram(sectionName, customTitle) {
+    const activeSection = document.querySelector('main section:not(.hidden)') || document.querySelector('main');
+    const title = customTitle || sectionName || "Bo'lim hisoboti";
+    const rows = [];
+
+    // Avval ko'rinib turgan jadval satrlarini o'qiymiz
+    const trList = activeSection ? activeSection.querySelectorAll('tbody tr') : [];
+    trList.forEach((tr) => {
+        if (tr.offsetParent === null) return;
+        const cells = Array.from(tr.querySelectorAll('td'))
+            .map((td) => td.innerText.replace(/\s+/g, ' ').trim())
+            .filter(Boolean);
+        if (cells.length >= 2) {
+            const name = cells[0].length <= 3 && cells[1] ? cells[1] : cells[0];
+            const infoCells = cells.slice(cells[0].length <= 3 ? 2 : 1);
+            const value = infoCells.join(' • ') || '—';
+            rows.push({ name, value });
+        }
+    });
+
+    const today = new Date().toISOString().slice(0, 10);
+    const blob = await renderJournalTableBlob({
+        title: `📋 ${title}`,
+        subtitle: `Sana: ${today} • EduCore jurnal hisoboti`,
+        columnHeader: title,
+        rows
+    });
+
+    await sendBlobToTelegramChannel(blob, `📌 ${title} (${today})`);
+}
+
+// 4. Imtihonlar modali funksiyalari
+function openExamTgModal() {
+    const modal = document.getElementById('exam-tg-modal');
+    if (!modal) return;
+
+    // Guruhlar, o'quvchilar va fanlar ro'yxatini selectlarga to'ldirish
+    populateExamTgSelects();
+
+    const today = new Date().toISOString().slice(0, 10);
+    const dateInput = document.getElementById('tg-exam-date');
+    if (dateInput && !dateInput.value) dateInput.value = today;
+
+    selectExamRecipientMode('all');
+    modal.classList.remove('hidden');
+}
+
+function closeExamTgModal() {
+    const modal = document.getElementById('exam-tg-modal');
+    if (modal) modal.classList.add('hidden');
+}
+
+function selectExamRecipientMode(mode) {
+    currentExamTgMode = mode;
+    ['all', 'group', 'single'].forEach((m) => {
+        const btn = document.getElementById(`tg-mode-${m}`);
+        if (!btn) return;
+        if (m === mode) {
+            btn.className = 'tg-mode-card p-3 rounded-2xl border border-indigo-400 bg-indigo-500/20 flex flex-col items-center text-center transition';
+        } else {
+            btn.className = 'tg-mode-card p-3 rounded-2xl border border-white/10 bg-[#0b0f22] hover:border-indigo-400/50 flex flex-col items-center text-center transition';
+        }
+    });
+
+    document.getElementById('tg-group-box')?.classList.toggle('hidden', mode !== 'group');
+    document.getElementById('tg-single-box')?.classList.toggle('hidden', mode !== 'single');
+    updateExamTgSummary();
+}
+
+function populateExamTgSelects() {
+    const groupSel = document.getElementById('tg-exam-group');
+    const studentSel = document.getElementById('tg-exam-student');
+    const subjectSel = document.getElementById('tg-exam-subject');
+    const monthSel = document.getElementById('tg-exam-month');
+
+    const students = (window.state?.students || window.students || []);
+    const groups = (window.state?.groups || window.groups || []);
+    const exams = (window.state?.exams || window.exams || []);
+
+    if (groupSel) {
+        const groupNames = groups.length
+            ? groups.map((g) => g.name || g.title || g)
+            : [...new Set(students.map((s) => s.group).filter(Boolean))];
+        groupSel.innerHTML = groupNames.length
+            ? groupNames.map((g) => `<option value="${g}">${g}</option>`).join('')
+            : '<option value="Barcha guruhlar">Guruhlar topilmadi</option>';
+    }
+
+    if (studentSel) {
+        studentSel.innerHTML = students.length
+            ? students.map((s, i) => {
+                const fullName = s.name || `${s.firstName || ''} ${s.lastName || ''}`.trim() || `O'quvchi #${i + 1}`;
+                const grp = s.group ? ` (${s.group})` : '';
+                return `<option value="${fullName}">${fullName}${grp}</option>`;
+            }).join('')
+            : '<option value="">O\'quvchilar topilmadi</option>';
+    }
+
+    if (subjectSel) {
+        const subjects = [...new Set(exams.map((e) => e.subject || e.fan).filter(Boolean))];
+        subjectSel.innerHTML = '<option value="">Barcha fanlar</option>' +
+            subjects.map((sub) => `<option value="${sub}">${sub}</option>`).join('');
+    }
+
+    if (monthSel) {
+        const months = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul', 'Avgust', 'Sentyabr', 'Oktyabr', 'Noyabr', 'Dekabr'];
+        monthSel.innerHTML = '<option value="">Barcha oylar</option>' +
+            months.map((m, idx) => `<option value="${String(idx + 1).padStart(2, '0')}">${m}</option>`).join('');
+    }
+}
+
+function updateExamTgSummary() {
+    const summaryEl = document.getElementById('tg-exam-summary-text');
+    if (!summaryEl) return;
+
+    const dateVal = document.getElementById('tg-exam-date')?.value;
+    const datePart = dateVal ? `${dateVal} ` : '';
+    const isCert = document.getElementById('tg-exam-cert-mode')?.checked;
+
+    let targetLabel = "Barcha o'quvchilar";
+    if (currentExamTgMode === 'group') {
+        targetLabel = document.getElementById('tg-exam-group')?.value || "Tanlangan guruh";
+    } else if (currentExamTgMode === 'single') {
+        targetLabel = document.getElementById('tg-exam-student')?.value || "Tanlangan o'quvchi";
+    }
+
+    const formatNote = (currentExamTgMode === 'group' && isCert)
+        ? "sertifikat va jurnal rasmi shaklida"
+        : "jurnal jadvali rasmi shaklida";
+
+    summaryEl.textContent = `${targetLabel} uchun ${datePart}imtihon natijalari Telegram ga ${formatNote} yuboriladi`;
+}
+
+async function submitExamTelegramSend() {
+    const btn = document.getElementById('tg-exam-submit-btn');
+    const oldHtml = btn ? btn.innerHTML : '';
+    try {
+        if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = '<span>⏳</span><span>Yuborilmoqda...</span>';
+        }
+
+        const dateVal = document.getElementById('tg-exam-date')?.value || new Date().toISOString().slice(0, 10);
+        const subjectVal = document.getElementById('tg-exam-subject')?.value || '';
+        const groupVal = document.getElementById('tg-exam-group')?.value || '';
+        const studentVal = document.getElementById('tg-exam-student')?.value || '';
+
+        // Imtihonlar bo'limidagi jadval satrlarini filtrlab yig'amiz
+        const examSection = document.getElementById('section-imtihonlar') || document.querySelector('main section:not(.hidden)');
+        const rows = [];
+        examSection?.querySelectorAll('tbody tr').forEach((tr) => {
+            const cells = Array.from(tr.querySelectorAll('td')).map((td) => td.innerText.replace(/\s+/g, ' ').trim()).filter(Boolean);
+            if (cells.length < 2) return;
+            const rowText = cells.join(' ');
+            if (currentExamTgMode === 'group' && groupVal && !rowText.includes(groupVal)) return;
+            if (currentExamTgMode === 'single' && studentVal && !rowText.includes(studentVal.split(' (')[0])) return;
+            if (subjectVal && !rowText.includes(subjectVal)) return;
+
+            const name = cells[0].length <= 3 && cells[1] ? cells[1] : cells[0];
+            const value = cells.slice(cells[0].length <= 3 ? 2 : 1).join(' • ') || '—';
+            rows.push({ name, value });
+        });
+
+        const titleSuffix = currentExamTgMode === 'group'
+            ? ` (${groupVal})`
+            : currentExamTgMode === 'single'
+                ? ` (${studentVal})`
+                : ' (Barcha)';
+
+        const blob = await renderJournalTableBlob({
+            title: `🎓 Imtihon natijalari${titleSuffix}`,
+            subtitle: `Sana: ${dateVal}${subjectVal ? ' • Fan: ' + subjectVal : ''}`,
+            columnHeader: 'Imtihon natijasi',
+            rows
+        });
+
+        await sendBlobToTelegramChannel(blob, `🎓 Imtihon natijalari${titleSuffix} — ${dateVal}`);
+        closeExamTgModal();
+        alert("✅ Jurnal jadvali Telegram kanalga rasm shaklida yuborildi!");
+    } catch (err) {
+        alert("❌ Xatolik: " + err.message);
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = oldHtml;
+        }
+    }
+}
+
+
+    </script>
+<!-- IMTIHONLAR TELEGRAM YUBORISH MODALI -->
+<div id="exam-tg-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-4">
+    <div class="w-full max-w-xl rounded-3xl bg-[#0e1329] border border-indigo-500/25 shadow-2xl overflow-hidden text-slate-100">
+        <!-- Sarlavha -->
+        <div class="flex items-start justify-between px-6 pt-5 pb-4 border-b border-white/10">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 2L11 13"></path>
+                        <path d="M22 2l-7 20-4-9-9-4 20-7z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="text-lg font-extrabold tracking-tight text-white">Telegram Yuborish</h3>
+                    <p class="text-xs text-slate-400">Imtihon natijalari va yulduzchalar</p>
+                </div>
+            </div>
+            <button onclick="closeExamTgModal()" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-white transition">✕</button>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+            <!-- 1-blok: Kim uchun yuboramiz -->
+            <div class="p-4 rounded-2xl bg-[#131936]/90 border border-white/10 space-y-3">
+                <div class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-indigo-300">
+                    <span>◎</span>
+                    <span>KIM UCHUN YUBORAMIZ?</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2.5">
+                    <button type="button" onclick="selectExamRecipientMode('all')" id="tg-mode-all" class="tg-mode-card p-3 rounded-2xl border border-indigo-400 bg-indigo-500/20 flex flex-col items-center text-center transition">
+                        <span class="text-xl mb-1">🌐</span>
+                        <span class="text-xs font-bold text-white">Barcha</span>
+                        <span class="text-[11px] text-slate-300">o'quvchilar</span>
+                    </button>
+                    <button type="button" onclick="selectExamRecipientMode('group')" id="tg-mode-group" class="tg-mode-card p-3 rounded-2xl border border-white/10 bg-[#0b0f22] hover:border-indigo-400/50 flex flex-col items-center text-center transition">
+                        <span class="text-xl mb-1">🏫</span>
+                        <span class="text-xs font-bold text-white">Guruh</span>
+                        <span class="text-[11px] text-slate-400">bo'yicha</span>
+                    </button>
+                    <button type="button" onclick="selectExamRecipientMode('single')" id="tg-mode-single" class="tg-mode-card p-3 rounded-2xl border border-white/10 bg-[#0b0f22] hover:border-indigo-400/50 flex flex-col items-center text-center transition">
+                        <span class="text-xl mb-1">👤</span>
+                        <span class="text-xs font-bold text-white">Bitta</span>
+                        <span class="text-[11px] text-slate-400">o'quvchi</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dinamik: Guruh tanlash + Sertifikat rasm checkbox -->
+            <div id="tg-group-box" class="hidden space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">👥 Guruhni tanlang</label>
+                    <select id="tg-exam-group" onchange="updateExamTgSummary()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f22] border border-white/15 text-sm text-white focus:outline-none focus:border-indigo-500"></select>
+                </div>
+                <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#131936]/80 border border-white/10 cursor-pointer hover:border-indigo-400/40 transition">
+                    <input type="checkbox" id="tg-exam-cert-mode" onchange="updateExamTgSummary()" class="w-4 h-4 rounded accent-indigo-500">
+                    <span class="text-xs sm:text-sm font-medium text-slate-200">🖼️ Rasm (sertifikat) ko'rinishida yuborish</span>
+                </label>
+            </div>
+
+            <!-- Dinamik: Bitta o'quvchi tanlash -->
+            <div id="tg-single-box" class="hidden">
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">👤 O'quvchini tanlang</label>
+                <select id="tg-exam-student" onchange="updateExamTgSummary()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f22] border border-white/15 text-sm text-white focus:outline-none focus:border-indigo-500"></select>
+            </div>
+
+            <!-- 2-blok: Qaysi imtihon natijalarini yuboramiz -->
+            <div class="p-4 rounded-2xl bg-[#131936]/90 border border-white/10 space-y-3">
+                <div class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-indigo-300">
+                    <span>◎</span>
+                    <span>QAYSI IMTIHON NATIJALARINI YUBORAMIZ?</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1">📚 Fan (ixtiyoriy)</label>
+                        <select id="tg-exam-subject" onchange="updateExamTgSummary()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f22] border border-white/15 text-sm text-white focus:outline-none focus:border-indigo-500">
+                            <option value="">Barcha fanlar</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1">🗓️ Oy (ixtiyoriy)</label>
+                        <select id="tg-exam-month" onchange="updateExamTgSummary()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f22] border border-white/15 text-sm text-white focus:outline-none focus:border-indigo-500">
+                            <option value="">Barcha oylar</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1">📅 Aniq sana (ixtiyoriy)</label>
+                    <input type="date" id="tg-exam-date" onchange="updateExamTgSummary()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f22] border border-white/15 text-sm text-white focus:outline-none focus:border-indigo-500">
+                    <p class="text-[11px] text-slate-400 mt-1.5">Aniq sana tanlansa, o'sha kun imtihonlari ko'rsatiladi</p>
+                </div>
+            </div>
+
+            <!-- Jonli xulosa banneri -->
+            <div class="p-3.5 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 flex items-center gap-3 text-xs text-indigo-100">
+                <span class="text-base shrink-0">📊</span>
+                <p id="tg-exam-summary-text" class="leading-relaxed">Barcha o'quvchilar uchun imtihon natijalari Telegram kanalga jurnal jadvali shaklida yuboriladi</p>
+            </div>
+        </div>
+
+        <!-- Pastki tugmalar -->
+        <div class="flex items-center justify-end gap-2.5 px-6 py-4 border-t border-white/10 bg-[#0b0f22]/70">
+            <button type="button" onclick="closeExamTgModal()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs sm:text-sm font-semibold text-slate-200 transition">Bekor qilish</button>
+            <button type="button" onclick="submitExamTelegramSend()" id="tg-exam-submit-btn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:opacity-95 text-xs sm:text-sm font-bold text-white shadow-lg flex items-center gap-2 transition">
+                <span>✈️</span>
+                <span>Yuborish</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+
+</body>
+</html>
